@@ -1,425 +1,2720 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متتبع العادات اليومية</title>
+  <title>MONTHLY HABIT TRACKER — 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       DESIGN SYSTEM & THEME TOKENS (#071E1C / #0C2B28 / #1ED4A4 / #9DF2E6)
+       ===================================================================== */
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-2: #3b82f6;
-      --danger: #ef4444;
-      --border: #334155;
+      --bg-base: #071E1C;
+      --bg-surface: #0C2B28;
+      --bg-elevated: #103531;
+      --border-subtle: #194C47;
+      --border-accent: #22665F;
+      --accent-emerald: #1ED4A4;
+      --accent-mint: #9DF2E6;
+      --text-primary: #ECFDF8;
+      --text-secondary: #98C7BE;
+      --text-muted: #5F8F86;
     }
 
     * {
       box-sizing: border-box;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 24px 16px;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
+    body.rtl-mode {
+      font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .header {
-      background: var(--card);
-      border: 1px solid var(--border);
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #071E1C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #194C47;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #22665F;
+    }
+
+    .card-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
-    h1 {
-      margin: 0 0 4px;
-      font-size: 1.45rem;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .progress-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
-    }
-
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .bar-bg {
-      width: 100%;
-      height: 12px;
-      background: var(--card-2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      transition: width 0.25s ease;
-    }
-
-    .add-form {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    input[type="text"],
-    input[type="url"] {
-      flex: 1;
-      padding: 12px 14px;
+    .card-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
     }
 
-    input:focus {
-      border-color: var(--accent-2);
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 0.92rem;
-      font-weight: 600;
+    /* Custom Checkbox Styling */
+    .habit-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      min-height: 17px;
+      border-radius: 5px;
+      border: 1.5px solid #24635C;
+      background-color: #08211F;
       cursor: pointer;
-      color: #fff;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-
-    button:hover {
-      opacity: 0.92;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-add {
-      background: var(--accent-2);
-    }
-
-    .btn-sync {
-      background: var(--accent);
-      color: #052e16;
-    }
-
-    .btn-reset {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-    }
-
-    .btn-del {
-      background: transparent;
-      color: var(--danger);
-      padding: 6px 10px;
-      font-size: 0.85rem;
-    }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      transition: all 0.14s ease;
+      position: relative;
+      touch-action: manipulation;
     }
 
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      cursor: pointer;
+    .habit-check:hover {
+      border-color: var(--accent-mint);
+      background-color: #0E332F;
     }
 
-    input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--accent);
-      cursor: pointer;
+    .habit-check:checked {
+      background: linear-gradient(135deg, #1ED4A4 0%, #15AC84 100%);
+      border-color: #1ED4A4;
+      box-shadow: 0 0 8px rgba(30, 212, 164, 0.35);
     }
 
-    .done-text {
-      text-decoration: line-through;
-      color: var(--muted);
+    .habit-check:checked::after {
+      content: "";
+      width: 4.5px;
+      height: 8.5px;
+      border: solid #051816;
+      border-width: 0 2px 2px 0;
+      transform: rotate(42deg) translate(-0.5px, -0.5px);
+      display: block;
     }
 
-    .sync-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
+    /* Sticky left columns inside horizontal grid wrapper */
+    .sticky-area-col {
+      position: sticky;
+      left: 0;
+      z-index: 16;
     }
 
-    .sync-card h2 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
+    .sticky-habit-col {
+      position: sticky;
+      left: 112px;
+      z-index: 15;
+      background-color: #0C2B28;
+      box-shadow: 4px 0 10px rgba(4, 16, 15, 0.45);
     }
 
-    .sync-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+    /* Current day column highlight */
+    .today-col-highlight {
+      background-color: rgba(30, 212, 164, 0.08);
     }
 
-    .status {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      min-height: 20px;
+    .today-header-highlight {
+      background-color: rgba(30, 212, 164, 0.24) !important;
+      color: #9DF2E6 !important;
+      box-shadow: inset 0 -2px 0 #1ED4A4;
+    }
+
+    /* Print optimization for A4 Landscape / Save PDF */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 6mm;
+      }
+
+      body {
+        background: #071E1C !important;
+        color: #ECFDF8 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-size: 8.5px !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .card-surface {
+        box-shadow: none !important;
+        border: 1px solid #194C47 !important;
+        padding: 8px !important;
+      }
+
+      .grid-scroll-wrapper {
+        overflow: visible !important;
+      }
+
+      #habitGridTable {
+        min-width: 100% !important;
+        font-size: 8px !important;
+      }
+
+      .habit-check {
+        width: 11px !important;
+        height: 11px !important;
+        min-width: 11px !important;
+        min-height: 11px !important;
+        border-radius: 3px !important;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div>
-        <h1>متتبع العادات اليومية</h1>
-        <p class="subtitle" id="todayDate"></p>
-      </div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="btn-sync" onclick="syncToSheet()">مزامنة مع الشيت</button>
-        <button class="btn-reset" onclick="resetToday()">إلغاء تحديد اليوم</button>
-      </div>
-    </div>
+<body class="min-h-screen antialiased selection:bg-[#1ED4A4]/30 selection:text-[#ECFDF8]">
 
-    <div class="progress-box">
-      <div class="progress-top">
-        <span>نسبة إنجاز اليوم</span>
-        <span id="progressText">0% (0/0)</span>
+  <!-- Reset Month Confirmation Modal -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <div class="card-surface max-w-md w-full p-5 space-y-4 border border-[#22665F]">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="resetModalTitle" class="text-base font-bold text-[#ECFDF8]">Reset Month Checkboxes?</h3>
+          <p id="resetModalDesc" class="mt-1 text-xs text-[#98C7BE]">
+            This will clear all habit checkboxes for the selected month. You can undo immediately afterward.
+          </p>
+        </div>
+        <button id="closeResetModalBtn" type="button" class="text-[#98C7BE] hover:text-white px-1.5 py-0.5 rounded-lg cursor-pointer">✕</button>
       </div>
-      <div class="bar-bg">
-        <div class="bar-fill" id="progressBar"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancelResetBtn" type="button" class="rounded-xl border border-[#194C47] bg-[#082220] px-4 py-2 text-xs font-semibold text-[#98C7BE] hover:text-white transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="rounded-xl bg-rose-500 px-4 py-2 text-xs font-bold text-white hover:bg-rose-400 transition cursor-pointer">
+          Yes, Clear Month
+        </button>
       </div>
-    </div>
-
-    <form class="add-form" onsubmit="addHabit(event)">
-      <input type="text" id="habitInput" placeholder="اكتب عادة أو مهمة جديدة..." required />
-      <button type="submit" class="btn-add">إضافة</button>
-    </form>
-
-    <div class="list" id="habitList"></div>
-
-    <div class="sync-card">
-      <h2>ربط Google Apps Script (اختياري للمزامنة السحابية)</h2>
-      <div class="sync-row">
-        <input type="url" id="scriptUrl" placeholder="ضع رابط Web App الخاص بـ Apps Script هنا..." />
-        <button type="button" class="btn-add" onclick="saveScriptUrl()">حفظ الرابط</button>
-        <button type="button" class="btn-reset" onclick="loadFromSheet()">جلب من الشيت</button>
-      </div>
-      <div class="status" id="statusMsg"></div>
     </div>
   </div>
 
+  <!-- Add Custom Habit Modal -->
+  <div id="customHabitModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <div class="card-surface max-w-md w-full p-5 space-y-4 border border-[#22665F]">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="habitModalTitle" class="text-base font-bold text-[#ECFDF8]">Add Custom Habit</h3>
+          <p id="habitModalDesc" class="mt-0.5 text-xs text-[#98C7BE]">Add a new daily habit under any of your 7 categories.</p>
+        </div>
+        <button id="closeHabitModalBtn" type="button" class="text-[#98C7BE] hover:text-white px-1.5 py-0.5 rounded-lg cursor-pointer">✕</button>
+      </div>
+      <form id="customHabitForm" class="space-y-3">
+        <div>
+          <label id="customHabitCatLabel" for="customHabitCategory" class="block text-[11px] font-semibold uppercase text-[#98C7BE] mb-1">Category</label>
+          <select id="customHabitCategory" class="w-full rounded-xl border border-[#194C47] bg-[#08211F] px-3 py-2 text-xs text-[#ECFDF8] focus:border-[#1ED4A4] focus:outline-none">
+            <option value="faith">Faith</option>
+            <option value="health">Health</option>
+            <option value="productivity">Productivity</option>
+            <option value="language">Language</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="finance">Finance</option>
+            <option value="mindfulness">Mindfulness</option>
+          </select>
+        </div>
+        <div>
+          <label id="customHabitNameLabel" for="customHabitName" class="block text-[11px] font-semibold uppercase text-[#98C7BE] mb-1">Habit Name</label>
+          <input id="customHabitName" type="text" required placeholder="e.g., Evening Stretching (15m)" class="w-full rounded-xl border border-[#194C47] bg-[#08211F] px-3 py-2 text-xs text-[#ECFDF8] placeholder-[#5F8F86] focus:border-[#1ED4A4] focus:outline-none" />
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="cancelHabitModalBtn" type="button" class="rounded-xl border border-[#194C47] bg-[#082220] px-4 py-2 text-xs font-semibold text-[#98C7BE] hover:text-white transition cursor-pointer">
+            Cancel
+          </button>
+          <button id="submitHabitModalBtn" type="submit" class="rounded-xl bg-[#1ED4A4] px-4 py-2 text-xs font-bold text-[#051917] hover:bg-[#9DF2E6] transition cursor-pointer">
+            Add Habit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast / Undo Notification Banner -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl border border-[#1ED4A4]/50 bg-[#0D322E] px-4 py-3 text-sm text-[#ECFDF8] shadow-2xl">
+    <span id="toastMessage" class="font-medium text-xs sm:text-sm"></span>
+    <button id="toastUndoBtn" type="button" class="hidden rounded-lg bg-[#1ED4A4] px-2.5 py-1 text-xs font-bold text-[#051A18] hover:bg-[#9DF2E6] transition cursor-pointer">
+      Undo
+    </button>
+    <button id="toastCloseBtn" type="button" aria-label="Dismiss notification" class="text-[#98C7BE] hover:text-white px-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+
+  <!-- Main Application Shell -->
+  <div class="mx-auto max-w-[1740px] px-3 py-4 sm:px-6 sm:py-5 space-y-5">
+
+    <!-- ===================================================================
+         1. HEADER, CONTROLS & QUICK ARABIC GUIDE BANNER
+         =================================================================== -->
+    <header class="card-surface p-4 sm:p-5 space-y-3 print-break-avoid">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="systemBadge" class="inline-flex items-center gap-1.5 rounded-full border border-[#1ED4A4]/35 bg-[#1ED4A4]/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#1ED4A4] uppercase">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#1ED4A4]"></span>
+              2026 Habit System
+            </span>
+            <span id="activeMonthBadge" class="text-xs font-bold text-[#9DF2E6]"></span>
+            <span id="monthDaysBadge" class="rounded-md bg-[#082220] border border-[#194C47] px-2 py-0.5 text-[11px] text-[#98C7BE]"></span>
+            <span id="todayIndicatorBadge" class="rounded-md bg-[#082220] border border-[#194C47] px-2 py-0.5 text-[11px] text-[#1ED4A4]"></span>
+          </div>
+          <h1 id="mainTitle" class="text-xl sm:text-2xl lg:text-[28px] font-extrabold tracking-tight text-[#ECFDF8]">
+            MONTHLY HABIT TRACKER — 2026
+          </h1>
+          <p id="mainSubtitle" class="text-xs sm:text-sm text-[#98C7BE]">
+            Build daily consistency, track progress, and achieve your monthly goals
+          </p>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="no-print flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Language Toggle (EN / AR) -->
+          <button id="langToggleBtn" type="button" class="rounded-xl border border-[#22665F] bg-[#103531] px-3 py-2 text-xs font-bold text-[#9DF2E6] hover:border-[#1ED4A4] hover:text-white transition cursor-pointer">
+            العربية / EN
+          </button>
+
+          <!-- Month Selector (Jan - Dec 2026) -->
+          <label class="flex items-center gap-2 rounded-xl border border-[#194C47] bg-[#082220] px-3 py-2 text-xs font-medium text-[#98C7BE]">
+            <span id="monthLabelText">Month</span>
+            <select id="monthSelect" aria-label="Select Month 2026" class="bg-transparent font-semibold text-[#ECFDF8] focus:outline-none cursor-pointer">
+              <option value="0" class="bg-[#0C2B28]">January 2026</option>
+              <option value="1" class="bg-[#0C2B28]">February 2026</option>
+              <option value="2" class="bg-[#0C2B28]">March 2026</option>
+              <option value="3" class="bg-[#0C2B28]">April 2026</option>
+              <option value="4" class="bg-[#0C2B28]">May 2026</option>
+              <option value="5" class="bg-[#0C2B28]">June 2026</option>
+              <option value="6" class="bg-[#0C2B28]">July 2026</option>
+              <option value="7" class="bg-[#0C2B28]">August 2026</option>
+              <option value="8" class="bg-[#0C2B28]">September 2026</option>
+              <option value="9" class="bg-[#0C2B28]">October 2026</option>
+              <option value="10" class="bg-[#0C2B28]">November 2026</option>
+              <option value="11" class="bg-[#0C2B28]">December 2026</option>
+            </select>
+          </label>
+
+          <!-- Add Custom Habit -->
+          <button id="openAddHabitBtn" type="button" class="rounded-xl border border-[#194C47] bg-[#082220] px-3 py-2 text-xs font-semibold text-[#9DF2E6] hover:border-[#1ED4A4] hover:text-white transition cursor-pointer">
+            + Custom Habit
+          </button>
+
+          <!-- Check All Month Habits -->
+          <button id="checkAllMonthBtn" type="button" class="rounded-xl border border-[#1ED4A4]/50 bg-[#103531] px-3 py-2 text-xs font-bold text-[#1ED4A4] hover:bg-[#1ED4A4] hover:text-[#051917] transition cursor-pointer">
+            Check All
+          </button>
+
+          <!-- Clear Month Checkboxes -->
+          <button id="resetMonthBtn" type="button" class="rounded-xl border border-[#194C47] bg-[#082220] px-3 py-2 text-xs font-semibold text-[#98C7BE] hover:border-rose-400/60 hover:text-rose-200 transition cursor-pointer">
+            Clear Month
+          </button>
+
+          <!-- Google Sheets Web App Sync Trigger -->
+          <button id="syncSheetBtn" type="button" class="rounded-xl border border-[#22665F] bg-[#103531] px-3 py-2 text-xs font-bold text-[#9DF2E6] hover:border-[#1ED4A4] hover:text-white transition cursor-pointer">
+            Sync Sheet
+          </button>
+
+          <!-- Export JSON Backup -->
+          <button id="exportJsonBtn" type="button" class="rounded-xl border border-[#194C47] bg-[#082220] px-3 py-2 text-xs font-semibold text-[#98C7BE] hover:border-[#1ED4A4] hover:text-[#ECFDF8] transition cursor-pointer">
+            Export JSON
+          </button>
+
+          <!-- Import JSON Backup -->
+          <button id="importJsonBtn" type="button" class="rounded-xl border border-[#194C47] bg-[#082220] px-3 py-2 text-xs font-semibold text-[#98C7BE] hover:border-[#1ED4A4] hover:text-[#ECFDF8] transition cursor-pointer">
+            Import JSON
+          </button>
+
+          <!-- Print / Save PDF -->
+          <button id="printPdfBtn" type="button" class="rounded-xl border border-[#194C47] bg-[#082220] px-3 py-2 text-xs font-semibold text-[#98C7BE] hover:border-[#1ED4A4] hover:text-[#ECFDF8] transition cursor-pointer">
+            Print / PDF
+          </button>
+
+          <span class="text-[#1ED4A4] font-semibold">حفظ تلقائي + نسخة JSON</span>
+        </div>
+
+        <!-- Google Sheets Web App URL Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-2 border-t border-[#194C47]/60 text-xs">
+          <span class="text-[#98C7BE] font-semibold shrink-0">رابط Web App (Google Sheet):</span>
+          <input
+            id="sheetWebAppUrlInput"
+            type="url"
+            dir="ltr"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="flex-1 rounded-xl border border-[#194C47] bg-[#071E1C] px-3 py-1.5 text-xs text-[#ECFDF8] placeholder-[#5F8F86] focus:border-[#1ED4A4] focus:outline-none"
+          />
+          <button
+            id="saveSheetUrlBtn"
+            type="button"
+            class="rounded-xl bg-[#1ED4A4] px-3.5 py-1.5 text-xs font-bold text-[#051917] hover:bg-[#9DF2E6] transition cursor-pointer shrink-0"
+          >
+            حفظ الرابط وسحب البيانات
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         2. TOP 6 LIVE KPI CARDS
+         =================================================================== -->
+    <section aria-label="Key Performance Indicators" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 print-break-avoid">
+      <!-- KPI 1: OVERALL HABITS RATE -->
+      <div class="card-surface p-3.5 sm:p-4 flex flex-col justify-between">
+        <span id="kpiLabel1" class="text-[11px] font-semibold tracking-wider text-[#98C7BE] uppercase">OVERALL HABITS RATE</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiOverallRate" class="text-2xl sm:text-3xl font-extrabold text-[#1ED4A4]">0.0%</span>
+          <span id="kpiBadge1" class="text-[11px] text-[#9DF2E6]">Month Grid</span>
+        </div>
+        <div class="mt-2.5 h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+          <div id="kpiOverallBar" class="h-full rounded-full bg-gradient-to-r from-[#16A680] to-[#1ED4A4] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- KPI 2: COMPLETED / TOTAL -->
+      <div class="card-surface p-3.5 sm:p-4 flex flex-col justify-between">
+        <span id="kpiLabel2" class="text-[11px] font-semibold tracking-wider text-[#98C7BE] uppercase">COMPLETED / TOTAL</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiCompletedTotal" class="text-xl sm:text-2xl font-extrabold text-[#ECFDF8]">0 / 0</span>
+          <span id="kpiBadge2" class="text-[11px] text-[#9DF2E6]">Checkmarks</span>
+        </div>
+        <p id="kpiCompletedSub" class="mt-2 text-[11px] text-[#5F8F86]">habits × days</p>
+      </div>
+
+      <!-- KPI 3: REMAINING TO GO -->
+      <div class="card-surface p-3.5 sm:p-4 flex flex-col justify-between">
+        <span id="kpiLabel3" class="text-[11px] font-semibold tracking-wider text-[#98C7BE] uppercase">REMAINING TO GO</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiRemaining" class="text-2xl sm:text-3xl font-extrabold text-[#9DF2E6]">0</span>
+          <span id="kpiBadge3" class="text-[11px] text-[#98C7BE]">Slots left</span>
+        </div>
+        <p id="kpiSub3" class="mt-2 text-[11px] text-[#5F8F86]">Monthly target capacity</p>
+      </div>
+
+      <!-- KPI 4: PERFECT DAYS -->
+      <div class="card-surface p-3.5 sm:p-4 flex flex-col justify-between">
+        <span id="kpiLabel4" class="text-[11px] font-semibold tracking-wider text-[#98C7BE] uppercase">PERFECT DAYS</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiPerfectDays" class="text-2xl sm:text-3xl font-extrabold text-[#1ED4A4]">0</span>
+          <span id="kpiBadge4" class="text-[11px] text-[#9DF2E6]">100% Days</span>
+        </div>
+        <p id="kpiSub4" class="mt-2 text-[11px] text-[#5F8F86]">All habits completed</p>
+      </div>
+
+      <!-- KPI 5: WEEKLY HABITS % -->
+      <div class="card-surface p-3.5 sm:p-4 flex flex-col justify-between">
+        <span id="kpiLabel5" class="text-[11px] font-semibold tracking-wider text-[#98C7BE] uppercase">WEEKLY HABITS %</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiWeeklyRate" class="text-2xl sm:text-3xl font-extrabold text-[#ECFDF8]">0.0%</span>
+          <span id="kpiWeeklyCount" class="text-[11px] text-[#9DF2E6]">0/25</span>
+        </div>
+        <div class="mt-2.5 h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+          <div id="kpiWeeklyBar" class="h-full rounded-full bg-[#9DF2E6] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- KPI 6: MONTHLY GOALS % -->
+      <div class="card-surface p-3.5 sm:p-4 flex flex-col justify-between">
+        <span id="kpiLabel6" class="text-[11px] font-semibold tracking-wider text-[#98C7BE] uppercase">MONTHLY GOALS %</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiMonthlyRate" class="text-2xl sm:text-3xl font-extrabold text-[#1ED4A4]">0.0%</span>
+          <span id="kpiMonthlyCount" class="text-[11px] text-[#98C7BE]">0/4</span>
+        </div>
+        <div class="mt-2.5 h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+          <div id="kpiMonthlyBar" class="h-full rounded-full bg-[#1ED4A4] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. MAIN WORKSPACE: LEFT HABIT GRID + RIGHT CHARTS, GAUGES & TOP 10
+         =================================================================== -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT / MAIN COLUMN (8 of 12 cols on XL): HABIT TRACKING MATRIX -->
+      <section aria-label="Monthly Habit Grid" class="xl:col-span-8 card-surface p-3.5 sm:p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pb-3 mb-3 border-b border-[#194C47]">
+          <div>
+            <h2 id="gridSectionTitle" class="text-sm sm:text-base font-bold tracking-wide text-[#ECFDF8] uppercase">
+              DAILY PROGRESS MATRIX
+            </h2>
+            <p id="gridSectionDesc" class="text-[11px] text-[#98C7BE]">
+              Toggle checkmarks or click habit names to rename • Current (CUR) &amp; Best (BST) streaks update live
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="categoryFilterBar" class="no-print flex flex-wrap items-center gap-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Calm Graduated Status Legend -->
+        <div class="flex flex-wrap items-center gap-1.5 mb-2.5 text-[10px] text-[#98C7BE]">
+          <span class="inline-flex items-center gap-1 rounded-md bg-[#082220] border border-[#194C47] px-2 py-0.5">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span> Strong (≥80%)
+          </span>
+          <span class="inline-flex items-center gap-1 rounded-md bg-[#082220] border border-[#194C47] px-2 py-0.5">
+            <span class="h-2 w-2 rounded-full bg-teal-300"></span> On Track (50–79%)
+          </span>
+          <span class="inline-flex items-center gap-1 rounded-md bg-[#082220] border border-[#194C47] px-2 py-0.5">
+            <span class="h-2 w-2 rounded-full bg-amber-300"></span> Building (25–49%)
+          </span>
+          <span class="inline-flex items-center gap-1 rounded-md bg-[#082220] border border-[#194C47] px-2 py-0.5">
+            <span class="h-2 w-2 rounded-full bg-slate-400"></span> Starting (&lt;25%)
+          </span>
+        </div>
+
+        <!-- Horizontal Scroll Wrapper -->
+        <div class="grid-scroll-wrapper overflow-x-auto rounded-xl border border-[#194C47] bg-[#08211F]">
+          <table id="habitGridTable" class="w-full min-w-[1260px] border-collapse text-xs">
+            <thead id="habitGridHead"></thead>
+            <tbody id="habitGridBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (4 of 12 cols on XL): CHARTS, GAUGES & TOP HABITS -->
+      <aside aria-label="Analytics and Top Habits" class="xl:col-span-4 space-y-5">
+
+        <!-- DAILY PROGRESS OVERVIEW (Interactive Line / Area Chart) -->
+        <div class="card-surface p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 id="lineChartTitle" class="text-xs sm:text-sm font-bold tracking-wider text-[#ECFDF8] uppercase">
+                DAILY PROGRESS OVERVIEW
+              </h2>
+              <p id="lineChartSubtitle" class="text-[11px] text-[#98C7BE]">Daily habit completion % across the month</p>
+            </div>
+            <span id="avgDailyBadge" class="rounded-lg bg-[#082220] border border-[#194C47] px-2.5 py-1 text-xs font-bold text-[#1ED4A4]">
+              Avg: 0.0%
+            </span>
+          </div>
+          <div class="relative w-full h-44 rounded-xl bg-[#08211F] border border-[#194C47] p-2">
+            <canvas id="dailyLineCanvas" class="w-full h-full block"></canvas>
+            <div id="chartTooltip" class="pointer-events-none hidden absolute z-20 rounded-lg border border-[#1ED4A4]/50 bg-[#071E1C]/95 px-2.5 py-1.5 text-[11px] text-[#ECFDF8] shadow-xl"></div>
+          </div>
+        </div>
+
+        <!-- HABIT AREAS BREAKDOWN (Donut Chart across all 7 Categories) -->
+        <div class="card-surface p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 id="donutChartTitle" class="text-xs sm:text-sm font-bold tracking-wider text-[#ECFDF8] uppercase">
+                HABIT AREAS BREAKDOWN
+              </h2>
+              <p id="donutChartSubtitle" class="text-[11px] text-[#98C7BE]">Check-in share across all 7 categories</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-6 h-44 flex items-center justify-center">
+              <canvas id="areasDonutCanvas" class="w-full h-full max-w-[172px] max-h-[172px] block"></canvas>
+            </div>
+            <div id="donutLegend" class="sm:col-span-6 space-y-1.5 text-[11px]"></div>
+          </div>
+        </div>
+
+        <!-- CIRCULAR CATEGORY GAUGES (6 Featured / 7-Category Grid with Clean Labels) -->
+        <div class="card-surface p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 id="gaugesTitle" class="text-xs sm:text-sm font-bold tracking-wider text-[#ECFDF8] uppercase">
+                CATEGORY PROGRESS GAUGES
+              </h2>
+              <p id="gaugesSubtitle" class="text-[11px] text-[#98C7BE]">Clean circular gauges per habit area</p>
+            </div>
+            <span class="rounded-md bg-[#082220] border border-[#194C47] px-2 py-0.5 text-[10px] font-semibold text-[#9DF2E6]">
+              7 Areas
+            </span>
+          </div>
+          <div id="circularGaugesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- TOP HABIT LEADERBOARD (Top 10 Ranked by Count & %) -->
+        <div class="card-surface p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 id="topHabitTitle" class="text-xs sm:text-sm font-bold tracking-wider text-[#ECFDF8] uppercase">
+                TOP HABIT
+              </h2>
+              <p id="topHabitSubtitle" class="text-[11px] text-[#98C7BE]">Top 10 habits ranked by completion count &amp; %</p>
+            </div>
+            <span class="rounded-md bg-[#1ED4A4]/10 border border-[#1ED4A4]/30 px-2 py-0.5 text-[10px] font-bold text-[#1ED4A4] uppercase">
+              Top 10
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#194C47] text-[10px] font-semibold uppercase tracking-wider text-[#98C7BE]">
+                  <th class="py-1.5 pr-2">#</th>
+                  <th class="py-1.5 pr-2">Habit</th>
+                  <th class="py-1.5 px-1.5 text-right">Count</th>
+                  <th class="py-1.5 px-1.5 text-right">%</th>
+                  <th class="py-1.5 pl-2 w-20">Progress</th>
+                </tr>
+              </thead>
+              <tbody id="topHabitsBody" class="divide-y divide-[#194C47]/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- ===================================================================
+         4. WEEKLY HABITS & MONTHLY GOALS & DAILY TO-DO SECTION
+         =================================================================== -->
+    <section aria-label="Weekly Habits, Monthly Goals and Daily To-Do" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <!-- WEEKLY HABITS (W1-W5) -->
+      <div class="lg:col-span-4 card-surface p-4 flex flex-col justify-between print-break-avoid">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-xs sm:text-sm font-bold tracking-wider text-[#ECFDF8] uppercase">
+                WEEKLY HABITS
+              </h2>
+              <p class="text-[11px] text-[#98C7BE]">Weekly consistency across W1–W5</p>
+            </div>
+            <span id="weeklyPanelBadge" class="rounded-lg bg-[#082220] border border-[#194C47] px-2.5 py-1 text-xs font-bold text-[#9DF2E6]">
+              0.0%
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#194C47] text-[10px] font-semibold uppercase text-[#98C7BE]">
+                  <th class="py-1.5 pr-2">Habit</th>
+                  <th class="py-1.5 px-1 text-center">W1</th>
+                  <th class="py-1.5 px-1 text-center">W2</th>
+                  <th class="py-1.5 px-1 text-center">W3</th>
+                  <th class="py-1.5 px-1 text-center">W4</th>
+                  <th class="py-1.5 px-1 text-center">W5</th>
+                  <th class="py-1.5 pl-2 text-right">%</th>
+                </tr>
+              </thead>
+              <tbody id="weeklyHabitsBody" class="divide-y divide-[#194C47]/50"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-[#194C47] flex items-center justify-between text-[11px] text-[#98C7BE]">
+          <span>Weekly check-ins</span>
+          <span id="weeklyPanelFraction" class="font-bold text-[#ECFDF8] tabular-nums">0 / 25</span>
+        </div>
+        <div class="mt-1.5 h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+          <div id="weeklyPanelBar" class="h-full rounded-full bg-[#9DF2E6] transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- MONTHLY GOALS -->
+      <div class="lg:col-span-4 card-surface p-4 flex flex-col justify-between print-break-avoid">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-xs sm:text-sm font-bold tracking-wider text-[#ECFDF8] uppercase">
+                MONTHLY GOALS
+              </h2>
+              <p class="text-[11px] text-[#98C7BE]">Auto-synced with workouts &amp; home meals</p>
+            </div>
+            <span id="monthlyPanelBadge" class="rounded-lg bg-[#082220] border border-[#194C47] px-2.5 py-1 text-xs font-bold text-[#1ED4A4]">
+              0.0%
+            </span>
+          </div>
+
+          <div id="monthlyGoalsList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-[#194C47] flex items-center justify-between text-[11px] text-[#98C7BE]">
+          <span>Monthly milestones</span>
+          <span id="monthlyPanelFraction" class="font-bold text-[#ECFDF8] tabular-nums">0 / 4</span>
+        </div>
+        <div class="mt-1.5 h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+          <div id="monthlyPanelBar" class="h-full rounded-full bg-[#1ED4A4] transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- DAILY TO-DO LIST (Add, Toggle Checkboxes, Status Badge / Toggle, Inline Edit) -->
+      <div class="lg:col-span-4 card-surface p-4 flex flex-col justify-between print-break-avoid">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-xs sm:text-sm font-bold tracking-wider text-[#ECFDF8] uppercase">
+                DAILY TO-DO LIST
+              </h2>
+              <p class="text-[11px] text-[#98C7BE]">Toggle checkboxes or status badges • Click text to edit</p>
+            </div>
+            <span id="todoCounterBadge" class="rounded-lg bg-[#082220] border border-[#194C47] px-2.5 py-1 text-xs font-bold text-[#9DF2E6]">
+              0 / 0 Done
+            </span>
+          </div>
+
+          <form id="addTodoForm" class="no-print flex items-center gap-2 mb-3">
+            <input
+              id="newTodoInput"
+              type="text"
+              placeholder="Add a daily task..."
+              aria-label="Add a daily task"
+              class="flex-1 rounded-xl border border-[#194C47] bg-[#08211F] px-3 py-2 text-xs text-[#ECFDF8] placeholder-[#5F8F86] focus:border-[#1ED4A4] focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="rounded-xl bg-[#1ED4A4] px-3.5 py-2 text-xs font-bold text-[#051917] hover:bg-[#9DF2E6] transition cursor-pointer shrink-0"
+            >
+              + Add
+            </button>
+          </form>
+
+          <ul id="todoListContainer" class="space-y-2 max-h-[300px] overflow-y-auto pr-0.5">
+            <!-- Dynamically rendered -->
+          </ul>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-[#194C47] flex items-center justify-between text-[11px] text-[#5F8F86]">
+          <span>Click any task title to edit</span>
+          <button id="clearCompletedTodosBtn" type="button" class="no-print text-[#98C7BE] hover:text-[#1ED4A4] font-medium transition cursor-pointer">
+            Clear Completed
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         5. FULL-WIDTH DUAL-CURVE STRIP: CUMULATIVE PROGRESS % & STREAK DAYS
+         =================================================================== -->
+    <section aria-label="Monthly Cumulative Progress and Streak" class="card-surface p-4 sm:p-5 space-y-4 print-break-avoid">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[#194C47] pb-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-xs sm:text-sm font-bold tracking-wider text-[#ECFDF8] uppercase">
+              التراكم الشهري وسلسلة الأيام المتتالية • CUMULATIVE PROGRESS &amp; STREAK
+            </h2>
+            <span id="dualCurveMonthTag" class="rounded-md bg-[#082220] border border-[#194C47] px-2 py-0.5 text-[10px] font-semibold text-[#9DF2E6]">
+              December 2026
+            </span>
+          </div>
+          <p class="text-[11px] text-[#98C7BE] mt-0.5">
+            Dual-curve timeline from Day 1 to end of month: Cumulative completion rate (%) and active consecutive streak days (≥50% daily threshold)
+          </p>
+        </div>
+
+        <!-- Dual Curve Legend & Live Readout Pills -->
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#082220] border border-[#194C47] px-2.5 py-1 font-semibold text-[#1ED4A4]">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#1ED4A4]"></span>
+            Cumulative %
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#082220] border border-[#194C47] px-2.5 py-1 font-semibold text-[#9DF2E6]">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#9DF2E6]"></span>
+            Streak Days
+          </span>
+          <span id="dualHoverReadout" class="rounded-lg bg-[#071D1B] border border-[#22665F] px-2.5 py-1 font-bold text-[#ECFDF8] tabular-nums">
+            Hover/tap a day
+          </span>
+        </div>
+      </div>
+
+      <!-- Combined Data Table + Two-Curve Chart Layout -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        <!-- Compact Milestone & Weekly Checkpoint Table (4 cols) -->
+        <div class="xl:col-span-4 rounded-xl border border-[#194C47] bg-[#08211F] p-3 flex flex-col justify-between">
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <div class="card-elevated p-2.5 text-center">
+              <div class="text-[10px] uppercase tracking-wider text-[#98C7BE]">Current Streak</div>
+              <div id="statCurrentStreak" class="text-lg font-extrabold text-[#9DF2E6] mt-0.5 tabular-nums">0d</div>
+            </div>
+            <div class="card-elevated p-2.5 text-center">
+              <div class="text-[10px] uppercase tracking-wider text-[#98C7BE]">Best Streak</div>
+              <div id="statBestStreak" class="text-lg font-extrabold text-[#1ED4A4] mt-0.5 tabular-nums">0d</div>
+            </div>
+            <div class="card-elevated p-2.5 text-center">
+              <div class="text-[10px] uppercase tracking-wider text-[#98C7BE]">Cumulative</div>
+              <div id="statFinalCumulative" class="text-lg font-extrabold text-[#ECFDF8] mt-0.5 tabular-nums">0.0%</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="border-b border-[#194C47] text-[10px] uppercase text-[#98C7BE]">
+                  <th class="py-1.5 pr-2">Checkpoint</th>
+                  <th class="py-1.5 px-1.5 text-right">Cumul. %</th>
+                  <th class="py-1.5 pl-1.5 text-right">Streak</th>
+                </tr>
+              </thead>
+              <tbody id="dualCheckpointTableBody" class="divide-y divide-[#194C47]/50 tabular-nums">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Dual-Curve Canvas (8 cols) -->
+        <div class="xl:col-span-8 relative min-h-[220px] sm:min-h-[245px] rounded-xl border border-[#194C47] bg-[#08211F] p-2.5">
+          <canvas id="dualCurveCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+          <div id="dualCurveTooltip" class="pointer-events-none hidden absolute z-20 rounded-xl border border-[#1ED4A4]/60 bg-[#071E1C]/95 px-3 py-2 text-[11px] text-[#ECFDF8] shadow-2xl space-y-0.5">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION ENGINE: STATE, DYNAMIC DAYS, CHARTS, GAUGES & STORAGE
+       ===================================================================== -->
   <script>
-    const STORAGE_KEY = "habit_tracker_items_v1";
-    const URL_KEY = "habit_tracker_script_url_v1";
+    (function () {
+      "use strict";
 
-    const defaultHabits = [
-      { id: crypto.randomUUID(), title: "قراءة / مذاكرة يومية", done: false },
-      { id: crypto.randomUUID(), title: "تمرين أو مشي", done: false },
-      { id: crypto.randomUUID(), title: "مراجعة المهام الأساسية", done: false }
-    ];
+      const STORAGE_KEY = "monthly_habit_tracker_2026_v3";
+      const MAX_GRID_DAYS = 31;
+      const SHEET_TAB_NAME = "WebApp_Sync";
+      const MONTH_NAMES_EN = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
 
-    let habits = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultHabits;
+      const MONTH_NAMES_AR = [
+        "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+        "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+      ];
 
-    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ar-EG", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
+      const CATEGORY_AR_NAMES = {
+        faith: "العبادات",
+        health: "الصحة",
+        productivity: "الإنتاجية",
+        language: "اللغة",
+        lifestyle: "نمط الحياة",
+        finance: "المالية",
+        mindfulness: "الذهن والهدوء"
+      };
 
-    document.getElementById("scriptUrl").value = localStorage.getItem(URL_KEY) || "";
+      function getDaysInMonth2026(monthIdx) {
+        return new Date(2026, monthIdx + 1, 0).getDate();
+      }
 
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
-    }
+      function getWeeksForMonth(daysCount) {
+        const allWeeks = [
+          { label: "WEEK 1", start: 1, end: 7 },
+          { label: "WEEK 2", start: 8, end: 14 },
+          { label: "WEEK 3", start: 15, end: 21 },
+          { label: "WEEK 4", start: 22, end: 28 },
+          { label: "WEEK 5", start: 29, end: 31 }
+        ];
+        return allWeeks
+          .filter((wk) => wk.start <= daysCount)
+          .map((wk) => ({
+            label: wk.label,
+            days: Array.from(
+              { length: Math.min(wk.end, daysCount) - wk.start + 1 },
+              (_, idx) => wk.start + idx
+            )
+          }));
+      }
 
-    function setStatus(msg, isError = false) {
-      const el = document.getElementById("statusMsg");
-      el.textContent = msg;
-      el.style.color = isError ? "#f87171" : "#94a3b8";
-    }
+      const DEFAULT_CATEGORIES = [
+        {
+          id: "faith",
+          name: "Faith",
+          color: "#1ED4A4",
+          habits: [
+            { id: "faith_quran_listen", name: "Morning Quran Listening" },
+            { id: "faith_quran_read", name: "Quran Reading" },
+            { id: "faith_fajr", name: "Fajr Prayer" },
+            { id: "faith_dhuhr", name: "Dhuhr Prayer" },
+            { id: "faith_asr", name: "Asr Prayer" },
+            { id: "faith_maghrib", name: "Maghrib Prayer" },
+            { id: "faith_isha", name: "Isha Prayer" }
+          ]
+        },
+        {
+          id: "health",
+          name: "Health",
+          color: "#4AE3B5",
+          habits: [
+            { id: "health_morning_workout", name: "Morning Workout (30m)" },
+            { id: "health_water", name: "Drink 2.5L Water" },
+            { id: "health_sleep", name: "8 Hours of Sleep" },
+            { id: "health_steps", name: "10,000 Steps" },
+            { id: "health_night_workout", name: "Night Workout" }
+          ]
+        },
+        {
+          id: "productivity",
+          name: "Productivity",
+          color: "#9DF2E6",
+          habits: [
+            { id: "prod_deep_work", name: "Deep Work (2 Hours)" },
+            { id: "prod_light_course", name: "Light Current Course (2 Hours)" },
+            { id: "prod_plan_tomorrow", name: "Plan Tomorrow's Tasks" },
+            { id: "prod_inbox_zero", name: "Inbox Zero" }
+          ]
+        },
+        {
+          id: "language",
+          name: "Language",
+          color: "#38C9A6",
+          habits: [
+            { id: "lang_read_20", name: "Read 20 Pages" },
+            { id: "lang_listening", name: "Listening Practice (15m)" },
+            { id: "lang_reading", name: "Reading in Target Language (10–15m)" },
+            { id: "lang_writing", name: "Mini Writing / Journal (3–5 Sentences)" },
+            { id: "lang_words", name: "Extract New Words from Videos" }
+          ]
+        },
+        {
+          id: "lifestyle",
+          name: "Lifestyle",
+          color: "#76EAD7",
+          habits: [
+            { id: "life_no_sugar", name: "No Sugar / Clean Eating" },
+            { id: "life_tidy", name: "Tidy Up Workspace" },
+            { id: "life_social_limit", name: "Limit Social Media (<30m)" },
+            { id: "life_cook_meal", name: "Cook Home Meal" },
+            { id: "life_wake_8", name: "Wake Up Before 8 AM" }
+          ]
+        },
+        {
+          id: "finance",
+          name: "Finance",
+          color: "#15A882",
+          habits: [
+            { id: "fin_no_impulse", name: "No Impulse Spending" },
+            { id: "fin_savings_review", name: "Review Savings Goal" }
+          ]
+        },
+        {
+          id: "mindfulness",
+          name: "Mindfulness",
+          color: "#B9F8EF",
+          habits: [
+            { id: "mind_meditation", name: "Morning Meditation (10m)" },
+            { id: "mind_screen_free", name: "Evening Screen-Free Hour" },
+            { id: "mind_breaths", name: "Deep Breaths Before Transitions" },
+            { id: "mind_walk", name: "Mindful Walk Without Phone (30m)" }
+          ]
+        }
+      ];
 
-    function render() {
-      const listEl = document.getElementById("habitList");
-      listEl.innerHTML = "";
+      const WEEKLY_HABITS_LIST = [
+        { id: "wk_meal_prep", name: "Weekly Meal Prep" },
+        { id: "wk_deep_clean", name: "Deep Clean Home" },
+        { id: "wk_review_budget", name: "Review Weekly Budget" },
+        { id: "wk_plan_week", name: "Plan Next Week" },
+        { id: "wk_call_family", name: "Call Family / Friends" }
+      ];
 
-      habits.forEach((habit) => {
-        const row = document.createElement("div");
-        row.className = "item";
+      const DEFAULT_TODOS = [
+        { id: "todo_1", title: "Review daily priorities & schedule", done: false },
+        { id: "todo_2", title: "Complete top deep-work block", done: false },
+        { id: "todo_3", title: "Prepare workspace for tomorrow", done: false },
+        { id: "todo_4", title: "Read 20 pages or study language notes", done: false },
+        { id: "todo_5", title: "Evening screen-free wind-down", done: false }
+      ];
 
-        const left = document.createElement("div");
-        left.className = "item-left";
-        left.onclick = () => toggleHabit(habit.id);
+      function getTodayDayOfMonthIf2026(selectedMonthIdx) {
+        const now = new Date();
+        if (now.getFullYear() === 2026 && now.getMonth() === selectedMonthIdx) {
+          return now.getDate();
+        }
+        return null;
+      }
 
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = habit.done;
-        cb.onclick = (e) => {
-          e.stopPropagation();
-          toggleHabit(habit.id);
+      function cloneDefaultCategories() {
+        return DEFAULT_CATEGORIES.map((cat) => ({
+          id: cat.id,
+          name: cat.name,
+          color: cat.color,
+          habits: cat.habits.map((h) => ({ id: h.id, name: h.name, custom: false }))
+        }));
+      }
+
+      function createEmptyMonthData(categoriesSnapshot) {
+        const cats = categoriesSnapshot || cloneDefaultCategories();
+        const grid = {};
+        cats.forEach((cat) => {
+          cat.habits.forEach((h) => {
+            grid[h.id] = Array(MAX_GRID_DAYS).fill(false);
+          });
+        });
+
+        const weekly = {};
+        WEEKLY_HABITS_LIST.forEach((w) => {
+          weekly[w.id] = [false, false, false, false, false];
+        });
+
+        return {
+          grid,
+          weekly,
+          monthlyGoals: {
+            emergencyFundSaved: 0,
+            emergencyFundDone: false,
+            digitalDetoxDone: false
+          },
+          todos: DEFAULT_TODOS.map((t) => ({ ...t }))
+        };
+      }
+
+      function buildFreshState(initialMonth) {
+        const categories = cloneDefaultCategories();
+        const months = {};
+        for (let m = 0; m < 12; m++) {
+          months[m] = createEmptyMonthData(categories);
+        }
+        return {
+          activeMonth: initialMonth,
+          selectedCategory: "all",
+          lang: "en",
+          categories,
+          months
+        };
+      }
+
+      function loadRootState() {
+        const now = new Date();
+        const defaultMonth = now.getFullYear() === 2026 ? now.getMonth() : 0;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return buildFreshState(defaultMonth);
+          }
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object" || !parsed.months) {
+            return buildFreshState(defaultMonth);
+          }
+          if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) {
+            parsed.categories = cloneDefaultCategories();
+          }
+          if (typeof parsed.activeMonth !== "number" || parsed.activeMonth < 0 || parsed.activeMonth > 11) {
+            parsed.activeMonth = defaultMonth;
+          }
+          if (!parsed.selectedCategory) {
+            parsed.selectedCategory = "all";
+          }
+          if (parsed.lang !== "ar" && parsed.lang !== "en") {
+            parsed.lang = "en";
+          }
+          return parsed;
+        } catch (err) {
+          console.warn("Unable to load saved state, using fresh 2026 state:", err);
+          return buildFreshState(defaultMonth);
+        }
+      }
+
+      let appState = loadRootState();
+      let lastGridBackup = null;
+      let chartPoints = [];
+      let dualCurvePoints = [];
+      let toastTimeout = null;
+      let sheetWebAppUrl = "";
+      try {
+        sheetWebAppUrl = localStorage.getItem("habit_tracker_2026_sheet_url") || "";
+      } catch (err) {
+        sheetWebAppUrl = "";
+      }
+
+      function ensureMonthExists(monthIdx) {
+        const normalizedIdx = Number.isInteger(monthIdx) && monthIdx >= 0 && monthIdx <= 11 ? monthIdx : 0;
+        if (!appState.months || typeof appState.months !== "object") {
+          appState.months = {};
+        }
+        if (!appState.months[normalizedIdx]) {
+          appState.months[normalizedIdx] = createEmptyMonthData(appState.categories);
+        } else {
+          const m = appState.months[normalizedIdx];
+          if (!m.grid || typeof m.grid !== "object") m.grid = {};
+          appState.categories.forEach((cat) => {
+            cat.habits.forEach((h) => {
+              if (!Array.isArray(m.grid[h.id])) {
+                m.grid[h.id] = Array(MAX_GRID_DAYS).fill(false);
+              } else if (m.grid[h.id].length < MAX_GRID_DAYS) {
+                m.grid[h.id] = [
+                  ...m.grid[h.id],
+                  ...Array(MAX_GRID_DAYS - m.grid[h.id].length).fill(false)
+                ];
+              }
+            });
+          });
+          if (!m.weekly || typeof m.weekly !== "object") {
+            m.weekly = {};
+          }
+          WEEKLY_HABITS_LIST.forEach((w) => {
+            if (!Array.isArray(m.weekly[w.id]) || m.weekly[w.id].length !== 5) {
+              m.weekly[w.id] = [false, false, false, false, false];
+            }
+          });
+          if (!m.monthlyGoals || typeof m.monthlyGoals !== "object") {
+            m.monthlyGoals = {
+              emergencyFundSaved: 0,
+              emergencyFundDone: false,
+              digitalDetoxDone: false
+            };
+          }
+          if (!Array.isArray(m.todos)) {
+            m.todos = DEFAULT_TODOS.map((t) => ({ ...t }));
+          }
+        }
+        return appState.months[normalizedIdx];
+      }
+
+      async function syncWithGoogleSheet(mode) {
+        const inputEl = document.getElementById("sheetWebAppUrlInput");
+        const url = (inputEl ? inputEl.value : sheetWebAppUrl || "").trim();
+        if (!url) {
+          showToast("اكتب رابط Web App الخاص بـ Google Apps Script أولاً.", false);
+          return;
+        }
+
+        sheetWebAppUrl = url;
+        try {
+          localStorage.setItem("habit_tracker_2026_sheet_url", url);
+        } catch (err) {
+          console.warn("Unable to save sheet URL locally:", err);
+        }
+
+        try {
+          if (mode === "pull") {
+            const res = await fetch(url, { method: "GET", mode: "cors" });
+            const data = await res.json();
+            if (data && data.ok && data.state && data.state.months) {
+              appState = data.state;
+              if (!Array.isArray(appState.categories)) appState.categories = cloneDefaultCategories();
+              if (!appState.selectedCategory) appState.selectedCategory = "all";
+              if (!appState.lang) appState.lang = "en";
+              saveState();
+              document.getElementById("monthSelect").value = String(appState.activeMonth || 0);
+              applyLanguageMode();
+              renderCategoryFilterBar();
+              buildHabitGrid();
+              renderWeeklyHabits();
+              renderTodoList();
+              recalculateAll();
+              showToast("تم سحب أحدث بيانات من Google Sheet بنجاح.", false);
+            } else {
+              showToast("لا توجد بيانات محفوظة بعد في الشيت، أو جاري العمل.", false);
+            }
+            return;
+          }
+
+          const payload = {
+            action: "save",
+            tabName: SHEET_TAB_NAME,
+            year: 2026,
+            month: appState.activeMonth,
+            updatedAt: new Date().toISOString(),
+            state: appState
+          };
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          showToast("تم إرسال تحديث البيانات إلى ورقة WebApp_Sync في الشيت.", false);
+        } catch (err) {
+          console.warn("Sheet sync note:", err);
+          showToast("تعذر إتمام المزامنة المباشرة—تأكد من نشر Web App بشكل صحيح.", false);
+        }
+      }
+
+      function getCurrentMonthData() {
+        ensureMonthExists(appState.activeMonth);
+        return appState.months[appState.activeMonth];
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          console.warn("Unable to save state to localStorage:", err);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getStatusMeta(pct) {
+        if (pct >= 80) {
+          return { label: "Strong", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30" };
+        }
+        if (pct >= 50) {
+          return { label: "On Track", cls: "bg-teal-400/15 text-[#9DF2E6] border-[#22665F]" };
+        }
+        if (pct >= 25) {
+          return { label: "Building", cls: "bg-amber-400/15 text-amber-200 border-amber-400/30" };
+        }
+        return { label: "Starting", cls: "bg-slate-400/10 text-[#98C7BE] border-[#194C47]" };
+      }
+
+      function computeStreaks(dayBooleans) {
+        let bestStreak = 0;
+        let running = 0;
+        for (let i = 0; i < dayBooleans.length; i++) {
+          if (dayBooleans[i]) {
+            running += 1;
+            if (running > bestStreak) bestStreak = running;
+          } else {
+            running = 0;
+          }
+        }
+        let currentStreak = 0;
+        for (let i = dayBooleans.length - 1; i >= 0; i--) {
+          if (dayBooleans[i]) currentStreak += 1;
+          else break;
+        }
+        return { currentStreak, bestStreak };
+      }
+
+      function showToast(message, allowUndo) {
+        const banner = document.getElementById("toastBanner");
+        const msgEl = document.getElementById("toastMessage");
+        const undoBtn = document.getElementById("toastUndoBtn");
+        if (!banner || !msgEl) return;
+
+        msgEl.textContent = message;
+        if (undoBtn) {
+          undoBtn.classList.toggle("hidden", !allowUndo);
+        }
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          hideToast();
+        }, allowUndo ? 8000 : 3500);
+      }
+
+      function hideToast() {
+        const banner = document.getElementById("toastBanner");
+        if (!banner) return;
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+          toastTimeout = null;
+        }
+      }
+
+      function applyLanguageMode() {
+        const isAr = appState.lang === "ar";
+        document.body.classList.toggle("rtl-mode", isAr);
+        const daysInMonth = getDaysInMonth2026(appState.activeMonth);
+        const monthEn = MONTH_NAMES_EN[appState.activeMonth] || "January";
+        const monthAr = MONTH_NAMES_AR[appState.activeMonth] || "يناير";
+
+        const activeBadge = document.getElementById("activeMonthBadge");
+        const daysBadge = document.getElementById("monthDaysBadge");
+        if (activeBadge) {
+          activeBadge.textContent = isAr ? `${monthAr} 2026` : `${monthEn} 2026`;
+        }
+        if (daysBadge) {
+          daysBadge.textContent = isAr ? `${daysInMonth} يوم` : `${daysInMonth} Days`;
+        }
+      }
+
+      function renderCategoryFilterBar() {
+        const bar = document.getElementById("categoryFilterBar");
+        if (!bar) return;
+
+        const pills = [
+          { id: "all", label: appState.lang === "ar" ? "الكل" : "All Areas" },
+          ...appState.categories.map((c) => ({
+            id: c.id,
+            label: appState.lang === "ar" ? CATEGORY_AR_NAMES[c.id] || c.name : c.name
+          }))
+        ];
+
+        bar.innerHTML = pills
+          .map((pill) => {
+            const active = appState.selectedCategory === pill.id;
+            return `<button
+              type="button"
+              data-filter-cat="${pill.id}"
+              class="rounded-lg px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
+                active
+                  ? "bg-[#1ED4A4] text-[#051917]"
+                  : "bg-[#082220] text-[#98C7BE] border border-[#194C47] hover:border-[#1ED4A4]"
+              }"
+            >${escapeHtml(pill.label)}</button>`;
+          })
+          .join("");
+
+        bar.querySelectorAll("[data-filter-cat]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            appState.selectedCategory = e.currentTarget.getAttribute("data-filter-cat") || "all";
+            saveState();
+            renderCategoryFilterBar();
+            buildHabitGrid();
+            recalculateAll();
+          });
+        });
+      }
+
+      function renderDualCurvePanel(dayCheckins, totalGridSlots, daysInMonth, totalHabitsCount) {
+        const monthTag = document.getElementById("dualCurveMonthTag");
+        if (monthTag) {
+          monthTag.textContent = `${MONTH_NAMES_EN[appState.activeMonth]} 2026`;
+        }
+
+        const series = [];
+        let runningCheckins = 0;
+        let runningStreak = 0;
+        let bestStreak = 0;
+        const streakThreshold = totalHabitsCount > 0 ? totalHabitsCount * 0.5 : 1;
+
+        for (let d = 0; d < daysInMonth; d++) {
+          const dayNum = d + 1;
+          const cnt = dayCheckins[d] || 0;
+          runningCheckins += cnt;
+
+          const cumulativePct = totalGridSlots > 0 ? (runningCheckins / totalGridSlots) * 100 : 0;
+
+          if (totalHabitsCount > 0 && cnt >= streakThreshold) {
+            runningStreak += 1;
+            if (runningStreak > bestStreak) bestStreak = runningStreak;
+          } else {
+            runningStreak = 0;
+          }
+
+          series.push({
+            day: dayNum,
+            cumulativePct,
+            streak: runningStreak
+          });
+        }
+
+        const todayDayNum = getTodayDayOfMonthIf2026(appState.activeMonth);
+        const activeRefIdx = todayDayNum ? Math.min(daysInMonth - 1, todayDayNum - 1) : daysInMonth - 1;
+        const currentStreakVal = series[activeRefIdx] ? series[activeRefIdx].streak : 0;
+        const finalCumulativeVal = series.length > 0 ? series[series.length - 1].cumulativePct : 0;
+
+        document.getElementById("statCurrentStreak").textContent = `${currentStreakVal}d`;
+        document.getElementById("statBestStreak").textContent = `${bestStreak}d`;
+        document.getElementById("statFinalCumulative").textContent = `${finalCumulativeVal.toFixed(1)}%`;
+
+        const checkpointDays = [7, 14, 21, 28, daysInMonth].filter(
+          (val, idx, arr) => val <= daysInMonth && arr.indexOf(val) === idx
+        );
+
+        const checkpointBody = document.getElementById("dualCheckpointTableBody");
+        if (checkpointBody) {
+          checkpointBody.innerHTML = checkpointDays
+            .map((cpDay) => {
+              const item = series[cpDay - 1] || { cumulativePct: 0, streak: 0 };
+              const label = cpDay === daysInMonth ? `End (Day ${cpDay})` : `Day ${cpDay}`;
+              return `<tr class="hover:bg-[#0F332F]/50 transition">
+                <td class="py-1.5 pr-2 font-medium text-[#ECFDF8]">${label}</td>
+                <td class="py-1.5 px-1.5 text-right font-bold text-[#1ED4A4]">${item.cumulativePct.toFixed(1)}%</td>
+                <td class="py-1.5 pl-1.5 text-right font-bold text-[#9DF2E6]">${item.streak}d</td>
+              </tr>`;
+            })
+            .join("");
+        }
+
+        drawDualCurveCanvas(series, bestStreak);
+      }
+
+      function drawDualCurveCanvas(series, bestStreak) {
+        const canvas = document.getElementById("dualCurveCanvas");
+        if (!canvas || !canvas.parentElement) return;
+
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(260, rect.width - 20);
+        const height = Math.max(185, rect.height - 20);
+        const count = series.length;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const padLeft = 40;
+        const padRight = 36;
+        const padTop = 14;
+        const padBottom = 24;
+        const plotW = Math.max(20, width - padLeft - padRight);
+        const plotH = Math.max(20, height - padTop - padBottom);
+        const maxStreakAxis = Math.max(7, bestStreak, ...series.map((s) => s.streak));
+
+        ctx.strokeStyle = "#194C47";
+        ctx.lineWidth = 1;
+        ctx.font = "10px Inter, sans-serif";
+        ctx.textBaseline = "middle";
+
+        [0, 25, 50, 75, 100].forEach((pctTick) => {
+          const y = padTop + plotH - (pctTick / 100) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(padLeft + plotW, y);
+          ctx.stroke();
+
+          ctx.fillStyle = "#1ED4A4";
+          ctx.textAlign = "right";
+          ctx.fillText(`${pctTick}%`, padLeft - 6, y);
+
+          const streakVal = Math.round((pctTick / 100) * maxStreakAxis);
+          ctx.fillStyle = "#9DF2E6";
+          ctx.textAlign = "left";
+          ctx.fillText(`${streakVal}d`, padLeft + plotW + 6, y);
+        });
+
+        ctx.fillStyle = "#98C7BE";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const step = count > 20 ? 2 : 1;
+        for (let i = 0; i < count; i += step) {
+          const x = count > 1 ? padLeft + (i / (count - 1)) * plotW : padLeft;
+          ctx.fillText(String(series[i].day), x, padTop + plotH + 6);
+        }
+        if (count > 1 && (count - 1) % step !== 0) {
+          const lastX = padLeft + plotW;
+          ctx.fillText(String(series[count - 1].day), lastX, padTop + plotH + 6);
+        }
+
+        dualCurvePoints = series.map((item, idx) => {
+          const x = count > 1 ? padLeft + (idx / (count - 1)) * plotW : padLeft;
+          const yCum = padTop + plotH - (Math.min(100, Math.max(0, item.cumulativePct)) / 100) * plotH;
+          const yStreak = padTop + plotH - (Math.min(maxStreakAxis, Math.max(0, item.streak)) / maxStreakAxis) * plotH;
+          return {
+            day: item.day,
+            cumulativePct: item.cumulativePct,
+            streak: item.streak,
+            x,
+            yCum,
+            yStreak
+          };
+        });
+
+        if (dualCurvePoints.length === 0) return;
+
+        const cumGrad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+        cumGrad.addColorStop(0, "rgba(30, 212, 164, 0.28)");
+        cumGrad.addColorStop(1, "rgba(30, 212, 164, 0.0)");
+
+        ctx.beginPath();
+        ctx.moveTo(dualCurvePoints[0].x, padTop + plotH);
+        dualCurvePoints.forEach((pt) => ctx.lineTo(pt.x, pt.yCum));
+        ctx.lineTo(dualCurvePoints[dualCurvePoints.length - 1].x, padTop + plotH);
+        ctx.closePath();
+        ctx.fillStyle = cumGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        dualCurvePoints.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.yCum);
+          else ctx.lineTo(pt.x, pt.yCum);
+        });
+        ctx.strokeStyle = "#1ED4A4";
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        dualCurvePoints.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.yStreak);
+          else ctx.lineTo(pt.x, pt.yStreak);
+        });
+        ctx.strokeStyle = "#9DF2E6";
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        dualCurvePoints.forEach((pt) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.yCum, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#1ED4A4";
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.yStreak, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#9DF2E6";
+          ctx.fill();
+        });
+      }
+
+      function buildHabitGrid() {
+        const thead = document.getElementById("habitGridHead");
+        const tbody = document.getElementById("habitGridBody");
+        const monthData = getCurrentMonthData();
+        const daysInMonth = getDaysInMonth2026(appState.activeMonth);
+        const weeks = getWeeksForMonth(daysInMonth);
+        const todayDayNum = getTodayDayOfMonthIf2026(appState.activeMonth);
+
+        const todayBadge = document.getElementById("todayIndicatorBadge");
+        if (todayDayNum) {
+          todayBadge.textContent =
+            appState.lang === "ar" ? `اليوم: ${todayDayNum}` : `Today: Day ${todayDayNum}`;
+          todayBadge.classList.remove("hidden");
+        } else {
+          todayBadge.textContent = `${MONTH_NAMES_EN[appState.activeMonth]} 2026`;
+        }
+
+        let weekHeaderHtml = `<tr class="bg-[#0B2926] border-b border-[#194C47] text-[10px] font-bold tracking-wider text-[#9DF2E6] uppercase">
+          <th rowspan="2" class="sticky-area-col bg-[#0B2926] border-r border-[#194C47] px-2.5 py-2 text-left w-28">AREA</th>
+          <th rowspan="2" class="sticky-habit-col bg-[#0B2926] border-r border-[#194C47] px-3 py-2 text-left min-w-[210px]">HABIT</th>`;
+
+        weeks.forEach((wk) => {
+          weekHeaderHtml += `<th colspan="${wk.days.length}" class="border-r border-[#194C47] px-1 py-1.5 text-center">${wk.label}</th>`;
+        });
+
+        weekHeaderHtml += `
+          <th rowspan="2" class="border-r border-[#194C47] px-1.5 py-2 text-center w-12">COUNT</th>
+          <th rowspan="2" class="border-r border-[#194C47] px-1.5 py-2 text-center w-12">%</th>
+          <th rowspan="2" class="border-r border-[#194C47] px-1.5 py-2 text-center w-16" title="Current Streak / Best Streak">STREAK</th>
+          <th rowspan="2" class="border-r border-[#194C47] px-2 py-2 text-center w-22">STATUS</th>
+          <th rowspan="2" class="px-2.5 py-2 text-left w-24">PROGRESS</th>
+        </tr>`;
+
+        let dayHeaderHtml = `<tr class="bg-[#092321] border-b border-[#194C47] text-[10px] font-semibold text-[#98C7BE]">`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const isWeekEnd = d === 7 || d === 14 || d === 21 || d === 28;
+          const isToday = todayDayNum === d;
+          dayHeaderHtml += `<th class="px-1 py-1.5 text-center w-7 ${
+            isWeekEnd ? "border-r border-[#22665F]" : "border-r border-[#194C47]/50"
+          } ${isToday ? "today-header-highlight" : ""}">${d}</th>`;
+        }
+        dayHeaderHtml += `</tr>`;
+
+        let dailyPctRowHtml = `<tr id="dailyCompletionRow" class="bg-[#071D1B] border-b-2 border-[#22665F] text-[10px] font-bold text-[#1ED4A4]">
+          <td class="sticky-area-col bg-[#071D1B] border-r border-[#194C47] px-2.5 py-1.5 text-[10px] text-[#9DF2E6] uppercase">DAILY %</td>
+          <td class="sticky-habit-col bg-[#071D1B] border-r border-[#194C47] px-3 py-1.5 text-[10px] text-[#98C7BE]">Daily completion rate</td>`;
+
+        for (let d = 0; d < daysInMonth; d++) {
+          const isWeekEnd = (d + 1) === 7 || (d + 1) === 14 || (d + 1) === 21 || (d + 1) === 28;
+          const isToday = todayDayNum === (d + 1);
+          dailyPctRowHtml += `<td id="dayPctCell_${d}" class="px-0.5 py-1.5 text-center text-[9px] tabular-nums ${
+            isWeekEnd ? "border-r border-[#22665F]" : "border-r border-[#194C47]/40"
+          } ${isToday ? "today-col-highlight" : ""}">0%</td>`;
+        }
+
+        dailyPctRowHtml += `
+          <td id="gridTotalCheckinsCell" class="border-r border-[#194C47] px-1.5 py-1.5 text-center text-[#ECFDF8] tabular-nums">0</td>
+          <td id="gridOverallPctCell" class="border-r border-[#194C47] px-1.5 py-1.5 text-center text-[#1ED4A4] tabular-nums">0%</td>
+          <td id="gridMaxStreakCell" class="border-r border-[#194C47] px-1.5 py-1.5 text-center text-[#9DF2E6] tabular-nums">0d</td>
+          <td class="border-r border-[#194C47] px-2 py-1.5 text-center text-[10px] text-[#9DF2E6]">SUMMARY</td>
+          <td class="px-2.5 py-1.5">
+            <div class="h-1.5 w-full rounded-full bg-[#0C2B28] overflow-hidden">
+              <div id="gridSummaryBar" class="h-full rounded-full bg-[#1ED4A4] transition-all duration-200" style="width:0%"></div>
+            </div>
+          </td>
+        </tr>`;
+
+        thead.innerHTML = weekHeaderHtml + dayHeaderHtml + dailyPctRowHtml;
+
+        const visibleCategories =
+          appState.selectedCategory === "all"
+            ? appState.categories
+            : appState.categories.filter((c) => c.id === appState.selectedCategory);
+
+        let bodyHtml = "";
+        visibleCategories.forEach((cat, catIdx) => {
+          if (cat.habits.length === 0) return;
+          cat.habits.forEach((habit, hIdx) => {
+            const isFirstInCat = hIdx === 0;
+            const isLastInCat = hIdx === cat.habits.length - 1;
+            const catDividerClass =
+              isFirstInCat && catIdx > 0
+                ? "border-t-2 border-[#22665F]"
+                : "border-t border-[#194C47]/70";
+            const rowBottomClass = isLastInCat ? "border-b border-[#22665F]/70" : "";
+            const checks = monthData.grid[habit.id] || Array(MAX_GRID_DAYS).fill(false);
+
+            bodyHtml += `<tr class="hover:bg-[#0F332F]/70 transition-colors ${catDividerClass} ${rowBottomClass}">`;
+
+            if (isFirstInCat) {
+              const arSub = CATEGORY_AR_NAMES[cat.id] || "";
+              bodyHtml += `<td rowspan="${cat.habits.length}" class="sticky-area-col bg-[#0A2522] border-r border-[#194C47] px-2.5 py-2 align-middle text-center w-28">
+                <div class="flex flex-col items-center justify-center gap-1">
+                  <span class="inline-flex items-center gap-1.5 font-bold text-[11px] tracking-wide text-[#ECFDF8]">
+                    <span class="h-2.5 w-2.5 rounded-sm shrink-0" style="background:${cat.color}"></span>
+                    <span>${cat.name}</span>
+                  </span>
+                  <span class="text-[10px] text-[#98C7BE]">${arSub}</span>
+                </div>
+              </td>`;
+            }
+
+            bodyHtml += `<td class="sticky-habit-col border-r border-[#194C47] px-3 py-1.5 font-medium text-[#ECFDF8] whitespace-nowrap">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="habit-name-editable cursor-pointer hover:text-[#9DF2E6] transition"
+                  data-cat-id="${cat.id}"
+                  data-habit-id="${habit.id}"
+                  title="Click to rename habit"
+                >${escapeHtml(habit.name)}</span>
+                ${
+                  habit.custom
+                    ? `<button type="button" data-remove-habit="${habit.id}" data-cat-id="${cat.id}" title="Delete custom habit" class="no-print text-[10px] text-[#5F8F86] hover:text-rose-300 px-1 cursor-pointer">✕</button>`
+                    : ""
+                }
+              </div>
+            </td>`;
+
+            for (let d = 0; d < daysInMonth; d++) {
+              const checkedAttr = checks[d] ? "checked" : "";
+              const isWeekEnd = (d + 1) === 7 || (d + 1) === 14 || (d + 1) === 21 || (d + 1) === 28;
+              const isToday = todayDayNum === (d + 1);
+              bodyHtml += `<td class="px-0.5 py-1 text-center ${
+                isWeekEnd ? "border-r border-[#22665F]/80" : "border-r border-[#194C47]/35"
+              } ${isToday ? "today-col-highlight" : ""}">
+                <input
+                  type="checkbox"
+                  class="habit-check grid-checkbox"
+                  data-habit-id="${habit.id}"
+                  data-day-idx="${d}"
+                  aria-label="${escapeHtml(habit.name)} - Day ${d + 1}"
+                  ${checkedAttr}
+                />
+              </td>`;
+            }
+
+            bodyHtml += `
+              <td id="habitCount_${habit.id}" class="border-r border-[#194C47] px-1.5 py-1.5 text-center font-bold text-[#ECFDF8] tabular-nums">0</td>
+              <td id="habitPct_${habit.id}" class="border-r border-[#194C47] px-1.5 py-1.5 text-center font-semibold text-[#9DF2E6] tabular-nums">0%</td>
+              <td id="habitStreak_${habit.id}" class="border-r border-[#194C47] px-1.5 py-1.5 text-center font-semibold text-[#1ED4A4] tabular-nums" title="Current / Best streak">0/0d</td>
+              <td class="border-r border-[#194C47] px-2 py-1.5 text-center">
+                <span id="habitStatus_${habit.id}" class="inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold bg-slate-400/10 text-[#98C7BE] border-[#194C47]">
+                  Starting
+                </span>
+              </td>
+              <td class="px-2.5 py-1.5">
+                <div class="h-1.5 w-full rounded-full bg-[#061A18] overflow-hidden">
+                  <div id="habitBar_${habit.id}" class="h-full rounded-full bg-[#1ED4A4] transition-all duration-200" style="width:0%"></div>
+                </div>
+              </td>
+            </tr>`;
+          });
+        });
+
+        tbody.innerHTML = bodyHtml;
+
+        tbody.querySelectorAll(".grid-checkbox").forEach((checkbox) => {
+          checkbox.addEventListener("change", (e) => {
+            const hId = e.target.getAttribute("data-habit-id");
+            const dayIdx = parseInt(e.target.getAttribute("data-day-idx"), 10);
+            getCurrentMonthData().grid[hId][dayIdx] = e.target.checked;
+            saveState();
+            recalculateAll();
+          });
+        });
+
+        tbody.querySelectorAll(".habit-name-editable").forEach((span) => {
+          span.addEventListener("click", (e) => {
+            const catId = e.currentTarget.getAttribute("data-cat-id");
+            const habitId = e.currentTarget.getAttribute("data-habit-id");
+            const cat = appState.categories.find((c) => c.id === catId);
+            if (!cat) return;
+            const habit = cat.habits.find((h) => h.id === habitId);
+            if (!habit) return;
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = habit.name;
+            input.className = "rounded bg-[#071E1C] border border-[#1ED4A4] px-1.5 py-0.5 text-xs text-[#ECFDF8] focus:outline-none w-44";
+            e.currentTarget.replaceWith(input);
+            input.focus();
+            input.select();
+
+            const commitRename = () => {
+              const newVal = input.value.trim();
+              if (newVal) {
+                habit.name = newVal;
+                saveState();
+              }
+              buildHabitGrid();
+              recalculateAll();
+            };
+
+            input.addEventListener("blur", commitRename);
+            input.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter") commitRename();
+              if (ev.key === "Escape") {
+                buildHabitGrid();
+                recalculateAll();
+              }
+            });
+          });
+        });
+
+        tbody.querySelectorAll("[data-remove-habit]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const catId = e.currentTarget.getAttribute("data-cat-id");
+            const habitId = e.currentTarget.getAttribute("data-remove-habit");
+            const cat = appState.categories.find((c) => c.id === catId);
+            if (cat) {
+              cat.habits = cat.habits.filter((h) => h.id !== habitId);
+              Object.keys(appState.months).forEach((mKey) => {
+                if (appState.months[mKey].grid) {
+                  delete appState.months[mKey].grid[habitId];
+                }
+              });
+              saveState();
+              buildHabitGrid();
+              recalculateAll();
+              showToast("Custom habit removed.", false);
+            }
+          });
+        });
+      }
+
+      function renderWeeklyHabits() {
+        const tbody = document.getElementById("weeklyHabitsBody");
+        const monthData = getCurrentMonthData();
+
+        let html = "";
+        WEEKLY_HABITS_LIST.forEach((item) => {
+          const weeks = monthData.weekly[item.id] || [false, false, false, false, false];
+          const doneCount = weeks.filter(Boolean).length;
+          const pct = Math.round((doneCount / 5) * 100);
+
+          html += `<tr class="hover:bg-[#0F332F]/50 transition">
+            <td class="py-2 pr-2 font-medium text-[#ECFDF8] text-xs">${item.name}</td>`;
+
+          for (let w = 0; w < 5; w++) {
+            html += `<td class="py-2 px-1 text-center">
+              <input
+                type="checkbox"
+                class="habit-check weekly-checkbox"
+                data-weekly-id="${item.id}"
+                data-week-idx="${w}"
+                aria-label="${item.name} - Week ${w + 1}"
+                ${weeks[w] ? "checked" : ""}
+              />
+            </td>`;
+          }
+
+          html += `<td class="py-2 pl-2 text-right font-bold text-[#9DF2E6] tabular-nums">${pct}%</td>
+          </tr>`;
+        });
+
+        tbody.innerHTML = html;
+
+        tbody.querySelectorAll(".weekly-checkbox").forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            const wId = e.target.getAttribute("data-weekly-id");
+            const wIdx = parseInt(e.target.getAttribute("data-week-idx"), 10);
+            getCurrentMonthData().weekly[wId][wIdx] = e.target.checked;
+            saveState();
+            renderWeeklyHabits();
+            recalculateAll();
+          });
+        });
+      }
+
+      function renderMonthlyGoals(habitCountsMap, daysInMonth) {
+        const container = document.getElementById("monthlyGoalsList");
+        const goals = getCurrentMonthData().monthlyGoals;
+
+        const workoutCount = habitCountsMap["health_morning_workout"] || 0;
+        const workoutTarget = 20;
+        const workoutRatio = Math.min(1, workoutCount / workoutTarget);
+
+        const cookCount = habitCountsMap["life_cook_meal"] || 0;
+        const cookTarget = Math.max(1, Math.round(daysInMonth * 0.8));
+        const cookRatio = Math.min(1, cookCount / cookTarget);
+
+        const detoxRatio = goals.digitalDetoxDone ? 1 : 0;
+
+        const savedVal = Math.max(0, Math.min(400, Number(goals.emergencyFundSaved) || 0));
+        const fundRatio = goals.emergencyFundDone ? 1 : Math.min(1, savedVal / 400);
+
+        const overallGoalsPct = ((workoutRatio + cookRatio + detoxRatio + fundRatio) / 4) * 100;
+        const completedGoalsCount =
+          (workoutRatio >= 1 ? 1 : 0) +
+          (cookRatio >= 1 ? 1 : 0) +
+          (goals.digitalDetoxDone ? 1 : 0) +
+          (fundRatio >= 1 ? 1 : 0);
+
+        container.innerHTML = `
+          <div class="card-elevated p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[#ECFDF8]">Morning Workout Target (20/mo)</span>
+              <span class="font-bold text-[#1ED4A4] tabular-nums">${workoutCount} / 20 (${Math.round(workoutRatio * 100)}%)</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+              <div class="h-full rounded-full bg-[#1ED4A4] transition-all duration-300" style="width:${Math.round(workoutRatio * 100)}%"></div>
+            </div>
+          </div>
+
+          <div class="card-elevated p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[#ECFDF8]">Cook 80% of Meals at Home</span>
+              <span class="font-bold text-[#9DF2E6] tabular-nums">${cookCount} / ${cookTarget} (${Math.round(cookRatio * 100)}%)</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+              <div class="h-full rounded-full bg-[#9DF2E6] transition-all duration-300" style="width:${Math.round(cookRatio * 100)}%"></div>
+            </div>
+          </div>
+
+          <div class="card-elevated p-2.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold text-[#ECFDF8]">Digital Detox (Every Friday until 12:00 PM)</div>
+              <div class="text-[11px] text-[#98C7BE]">Friday morning screen-free commitment</div>
+            </div>
+            <input
+              type="checkbox"
+              id="goalDetoxCheckbox"
+              class="habit-check"
+              aria-label="Digital Detox Every Friday until 12:00 PM"
+              ${goals.digitalDetoxDone ? "checked" : ""}
+            />
+          </div>
+
+          <div class="card-elevated p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[#ECFDF8]">Emergency Fund &amp; Savings (400)</span>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="fundSavedInput"
+                  type="number"
+                  min="0"
+                  max="400"
+                  value="${goals.emergencyFundDone ? 400 : savedVal}"
+                  aria-label="Saved amount toward 400"
+                  class="w-14 rounded bg-[#071E1C] border border-[#194C47] px-1.5 py-0.5 text-center text-[11px] font-bold text-[#9DF2E6]"
+                />
+                <span class="text-[11px] text-[#98C7BE]">/ 400</span>
+                <input
+                  type="checkbox"
+                  id="goalFundCheckbox"
+                  class="habit-check"
+                  aria-label="Mark savings goal complete"
+                  ${goals.emergencyFundDone || savedVal >= 400 ? "checked" : ""}
+                />
+              </div>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+              <div class="h-full rounded-full bg-[#4AE3B5] transition-all duration-300" style="width:${Math.round(fundRatio * 100)}%"></div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("goalDetoxCheckbox").addEventListener("change", (e) => {
+          getCurrentMonthData().monthlyGoals.digitalDetoxDone = e.target.checked;
+          saveState();
+          recalculateAll();
+        });
+
+        document.getElementById("fundSavedInput").addEventListener("change", (e) => {
+          const val = Math.max(0, Math.min(400, Number(e.target.value) || 0));
+          const g = getCurrentMonthData().monthlyGoals;
+          g.emergencyFundSaved = val;
+          g.emergencyFundDone = val >= 400;
+          saveState();
+          recalculateAll();
+        });
+
+        document.getElementById("goalFundCheckbox").addEventListener("change", (e) => {
+          const g = getCurrentMonthData().monthlyGoals;
+          g.emergencyFundDone = e.target.checked;
+          if (e.target.checked && (Number(g.emergencyFundSaved) || 0) < 400) {
+            g.emergencyFundSaved = 400;
+          } else if (!e.target.checked && Number(g.emergencyFundSaved) >= 400) {
+            g.emergencyFundSaved = 0;
+          }
+          saveState();
+          recalculateAll();
+        });
+
+        return { pct: overallGoalsPct, completedCount: completedGoalsCount, totalCount: 4 };
+      }
+
+      function renderTodoList() {
+        const listEl = document.getElementById("todoListContainer");
+        const badgeEl = document.getElementById("todoCounterBadge");
+        const todos = getCurrentMonthData().todos;
+
+        const doneCount = todos.filter((t) => t.done).length;
+        badgeEl.textContent = `${doneCount} / ${todos.length} Done`;
+
+        if (todos.length === 0) {
+          listEl.innerHTML = `<li class="rounded-xl border border-dashed border-[#194C47] p-4 text-center text-xs text-[#5F8F86]">
+            No daily tasks yet. Add one above!
+          </li>`;
+          return;
+        }
+
+        listEl.innerHTML = todos
+          .map(
+            (item) => `
+          <li class="card-elevated px-3 py-2 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <input
+                type="checkbox"
+                class="habit-check todo-toggle"
+                data-todo-id="${item.id}"
+                aria-label="Toggle ${escapeHtml(item.title)}"
+                ${item.done ? "checked" : ""}
+              />
+              <span
+                class="todo-title-edit text-xs truncate cursor-pointer hover:text-[#9DF2E6] transition ${
+                  item.done ? "line-through text-[#5F8F86]" : "text-[#ECFDF8] font-medium"
+                }"
+                data-todo-id="${item.id}"
+                title="Click to edit task"
+              >
+                ${escapeHtml(item.title)}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                item.done
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"
+                  : "bg-[#08211F] text-[#98C7BE] border border-[#194C47]"
+              }">
+                ${item.done ? "Done" : "Pending"}
+              </span>
+              <button
+                type="button"
+                data-delete-todo="${item.id}"
+                aria-label="Delete task"
+                class="no-print text-[11px] text-[#5F8F86] hover:text-rose-300 px-1 transition cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+          </li>`
+          )
+          .join("");
+
+        listEl.querySelectorAll(".todo-toggle").forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            const id = e.target.getAttribute("data-todo-id");
+            const task = getCurrentMonthData().todos.find((t) => t.id === id);
+            if (task) {
+              task.done = e.target.checked;
+              saveState();
+              renderTodoList();
+            }
+          });
+        });
+
+        listEl.querySelectorAll(".todo-title-edit").forEach((span) => {
+          span.addEventListener("click", (e) => {
+            const id = e.currentTarget.getAttribute("data-todo-id");
+            const task = getCurrentMonthData().todos.find((t) => t.id === id);
+            if (!task) return;
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = task.title;
+            input.className = "flex-1 rounded bg-[#071E1C] border border-[#1ED4A4] px-2 py-0.5 text-xs text-[#ECFDF8] focus:outline-none";
+            e.currentTarget.replaceWith(input);
+            input.focus();
+            input.select();
+
+            const saveEdit = () => {
+              const trimmed = input.value.trim();
+              if (trimmed) {
+                task.title = trimmed;
+                saveState();
+              }
+              renderTodoList();
+            };
+
+            input.addEventListener("blur", saveEdit);
+            input.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter") saveEdit();
+              if (ev.key === "Escape") renderTodoList();
+            });
+          });
+        });
+
+        listEl.querySelectorAll("[data-delete-todo]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = e.currentTarget.getAttribute("data-delete-todo");
+            const m = getCurrentMonthData();
+            m.todos = m.todos.filter((t) => t.id !== id);
+            saveState();
+            renderTodoList();
+          });
+        });
+      }
+
+      function renderDailyLineChart(dailyPcts, daysInMonth) {
+        const canvas = document.getElementById("dailyLineCanvas");
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(220, rect.width - 16);
+        const height = Math.max(120, rect.height - 16);
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const padLeft = 30;
+        const padRight = 10;
+        const padTop = 10;
+        const padBottom = 22;
+        const plotW = Math.max(10, width - padLeft - padRight);
+        const plotH = Math.max(10, height - padTop - padBottom);
+
+        ctx.strokeStyle = "#194C47";
+        ctx.lineWidth = 1;
+        ctx.fillStyle = "#5F8F86";
+        ctx.font = "10px Inter, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        [0, 50, 100].forEach((val) => {
+          const y = padTop + plotH - (val / 100) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(padLeft + plotW, y);
+          ctx.stroke();
+          ctx.fillText(`${val}%`, padLeft - 5, y);
+        });
+
+        const denom = Math.max(1, daysInMonth - 1);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const ticks = Array.from(new Set([1, 8, 15, 22, daysInMonth].filter((d) => d <= daysInMonth)));
+        ticks.forEach((dayNum) => {
+          const x = padLeft + ((dayNum - 1) / denom) * plotW;
+          ctx.fillText(String(dayNum), x, padTop + plotH + 6);
+        });
+
+        chartPoints = [];
+        for (let i = 0; i < daysInMonth; i++) {
+          const pct = dailyPcts[i] || 0;
+          const x = padLeft + (i / denom) * plotW;
+          const y = padTop + plotH - (pct / 100) * plotH;
+          chartPoints.push({ day: i + 1, pct, x, y });
+        }
+
+        if (chartPoints.length > 0) {
+          const grad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+          grad.addColorStop(0, "rgba(30, 212, 164, 0.35)");
+          grad.addColorStop(1, "rgba(30, 212, 164, 0.0)");
+
+          ctx.beginPath();
+          ctx.moveTo(chartPoints[0].x, padTop + plotH);
+          chartPoints.forEach((pt) => ctx.lineTo(pt.x, pt.y));
+          ctx.lineTo(chartPoints[chartPoints.length - 1].x, padTop + plotH);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          chartPoints.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          });
+          ctx.strokeStyle = "#1ED4A4";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          chartPoints.forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.pct > 0 ? 2.4 : 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = pt.pct > 0 ? "#9DF2E6" : "#22665F";
+            ctx.fill();
+          });
+        }
+      }
+
+      function renderDonutChart(categoryStats) {
+        const canvas = document.getElementById("areasDonutCanvas");
+        const legendEl = document.getElementById("donutLegend");
+        if (!canvas) return;
+        const size = 160;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        canvas.style.width = `${size}px`;
+        canvas.style.height = `${size}px`;
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, size, size);
+
+        const totalCheckins = categoryStats.reduce((acc, c) => acc + c.count, 0);
+        const cx = size / 2;
+        const cy = size / 2;
+        const outerR = 66;
+        const innerR = 42;
+
+        if (totalCheckins === 0) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+          ctx.arc(cx, cy, innerR, 0, Math.PI * 2, true);
+          ctx.fillStyle = "#143F3B";
+          ctx.fill();
+        } else {
+          let startAngle = -Math.PI / 2;
+          categoryStats.forEach((cat) => {
+            if (cat.count <= 0) return;
+            const sliceAngle = (cat.count / totalCheckins) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, startAngle, startAngle + sliceAngle);
+            ctx.arc(cx, cy, innerR, startAngle + sliceAngle, startAngle, true);
+            ctx.closePath();
+            ctx.fillStyle = cat.color;
+            ctx.fill();
+            startAngle += sliceAngle;
+          });
+        }
+
+        ctx.fillStyle = "#ECFDF8";
+        ctx.font = "800 15px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(totalCheckins), cx, cy - 5);
+        ctx.fillStyle = "#98C7BE";
+        ctx.font = "600 9px Inter, sans-serif";
+        ctx.fillText("CHECKMARKS", cx, cy + 10);
+
+        legendEl.innerHTML = categoryStats
+          .map((cat) => {
+            const share = totalCheckins > 0 ? ((cat.count / totalCheckins) * 100).toFixed(1) : "0.0";
+            return `<div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 truncate">
+                <span class="h-2.5 w-2.5 rounded-sm shrink-0" style="background:${cat.color}"></span>
+                <span class="text-[#ECFDF8] truncate">${cat.name}</span>
+              </div>
+              <span class="font-semibold text-[#9DF2E6] tabular-nums">${share}%</span>
+            </div>`;
+          })
+          .join("");
+      }
+
+      function renderCircularGauges(categoryStats) {
+        const gridEl = document.getElementById("circularGaugesGrid");
+        const radius = 23;
+        const circumference = 2 * Math.PI * radius;
+
+        gridEl.innerHTML = categoryStats
+          .map((stat) => {
+            const pct = stat.rate || 0;
+            const dashOffset = circumference - (pct / 100) * circumference;
+
+            return `
+              <div class="card-elevated p-2.5 flex flex-col items-center justify-center text-center gap-1">
+                <div class="relative w-14 h-14 flex items-center justify-center">
+                  <svg class="w-14 h-14 -rotate-90" viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="${radius}" fill="none" stroke="#08211F" stroke-width="5.5" />
+                    <circle
+                      cx="30"
+                      cy="30"
+                      r="${radius}"
+                      fill="none"
+                      stroke="${stat.color}"
+                      stroke-width="5.5"
+                      stroke-linecap="round"
+                      stroke-dasharray="${circumference.toFixed(2)}"
+                      stroke-dashoffset="${dashOffset.toFixed(2)}"
+                    />
+                  </svg>
+                  <span class="absolute text-[11px] font-extrabold text-[#ECFDF8] tabular-nums">${pct.toFixed(0)}%</span>
+                </div>
+                <span class="text-[11px] font-bold text-[#ECFDF8] truncate w-full">${stat.name}</span>
+                <span class="text-[10px] text-[#98C7BE] tabular-nums">${stat.count} / ${stat.capacity}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderTopHabits(allHabitStats) {
+        const tbody = document.getElementById("topHabitsBody");
+        const sorted = [...allHabitStats]
+          .sort((a, b) => b.count - a.count || b.pct - a.pct || a.name.localeCompare(b.name))
+          .slice(0, 10);
+
+        tbody.innerHTML = sorted
+          .map((item, idx) => {
+            const rankClass =
+              idx === 0
+                ? "text-[#1ED4A4] font-extrabold"
+                : idx === 1
+                ? "text-[#9DF2E6] font-bold"
+                : "text-[#98C7BE] font-semibold";
+            return `
+              <tr class="hover:bg-[#0F332F]/50 transition">
+                <td class="py-1.5 pr-2 ${rankClass} tabular-nums">${idx + 1}</td>
+                <td class="py-1.5 pr-2 font-medium text-[#ECFDF8] truncate max-w-[140px]" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</td>
+                <td class="py-1.5 px-1.5 text-right font-bold text-[#ECFDF8] tabular-nums">${item.count}</td>
+                <td class="py-1.5 px-1.5 text-right text-[#9DF2E6] tabular-nums">${Math.round(item.pct)}%</td>
+                <td class="py-1.5 pl-2">
+                  <div class="h-1.5 w-full rounded-full bg-[#071E1C] overflow-hidden">
+                    <div class="h-full rounded-full bg-[#1ED4A4]" style="width:${Math.round(item.pct)}%"></div>
+                  </div>
+                </td>
+              </tr>`;
+          })
+          .join("");
+      }
+
+      function recalculateAll() {
+        const monthData = getCurrentMonthData();
+        const daysInMonth = getDaysInMonth2026(appState.activeMonth);
+        const totalHabitsCount = appState.categories.reduce((sum, c) => sum + c.habits.length, 0);
+        const totalGridSlots = totalHabitsCount * daysInMonth;
+
+        let totalCheckins = 0;
+        let maxBestStreakOverall = 0;
+        const dayCheckins = Array(daysInMonth).fill(0);
+        const habitCountsMap = {};
+        const allHabitStats = [];
+        const categoryStats = [];
+
+        appState.categories.forEach((cat) => {
+          let catCheckins = 0;
+          const catCapacity = cat.habits.length * daysInMonth;
+
+          cat.habits.forEach((habit) => {
+            const fullArr = monthData.grid[habit.id] || Array(MAX_GRID_DAYS).fill(false);
+            const monthSlice = fullArr.slice(0, daysInMonth);
+
+            let hCount = 0;
+            for (let d = 0; d < daysInMonth; d++) {
+              if (monthSlice[d]) {
+                hCount++;
+                dayCheckins[d]++;
+              }
+            }
+
+            const { currentStreak, bestStreak } = computeStreaks(monthSlice);
+            if (bestStreak > maxBestStreakOverall) maxBestStreakOverall = bestStreak;
+
+            totalCheckins += hCount;
+            catCheckins += hCount;
+            habitCountsMap[habit.id] = hCount;
+
+            const pct = daysInMonth > 0 ? (hCount / daysInMonth) * 100 : 0;
+            allHabitStats.push({
+              id: habit.id,
+              name: habit.name,
+              count: hCount,
+              pct
+            });
+
+            const countEl = document.getElementById(`habitCount_${habit.id}`);
+            const pctEl = document.getElementById(`habitPct_${habit.id}`);
+            const streakEl = document.getElementById(`habitStreak_${habit.id}`);
+            const statusEl = document.getElementById(`habitStatus_${habit.id}`);
+            const barEl = document.getElementById(`habitBar_${habit.id}`);
+
+            if (countEl) countEl.textContent = String(hCount);
+            if (pctEl) pctEl.textContent = `${Math.round(pct)}%`;
+            if (streakEl) streakEl.textContent = `${currentStreak}/${bestStreak}d`;
+            if (barEl) barEl.style.width = `${Math.round(pct)}%`;
+            if (statusEl) {
+              const meta = getStatusMeta(pct);
+              statusEl.textContent = meta.label;
+              statusEl.className = `inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${meta.cls}`;
+            }
+          });
+
+          categoryStats.push({
+            id: cat.id,
+            name: cat.name,
+            color: cat.color,
+            count: catCheckins,
+            capacity: catCapacity,
+            rate: catCapacity > 0 ? (catCheckins / catCapacity) * 100 : 0
+          });
+        });
+
+        let perfectDaysCount = 0;
+        const dailyPcts = dayCheckins.map((cnt, idx) => {
+          if (totalHabitsCount > 0 && cnt === totalHabitsCount) {
+            perfectDaysCount++;
+          }
+          const pct = totalHabitsCount > 0 ? (cnt / totalHabitsCount) * 100 : 0;
+          const cellEl = document.getElementById(`dayPctCell_${idx}`);
+          if (cellEl) {
+            cellEl.textContent = `${Math.round(pct)}%`;
+          }
+          return pct;
+        });
+
+        const overallRate = totalGridSlots > 0 ? (totalCheckins / totalGridSlots) * 100 : 0;
+        const remainingSlots = Math.max(0, totalGridSlots - totalCheckins);
+
+        const gridTotalCell = document.getElementById("gridTotalCheckinsCell");
+        const gridOverallPctCell = document.getElementById("gridOverallPctCell");
+        const gridMaxStreakCell = document.getElementById("gridMaxStreakCell");
+        const gridSummaryBar = document.getElementById("gridSummaryBar");
+        if (gridTotalCell) gridTotalCell.textContent = String(totalCheckins);
+        if (gridOverallPctCell) gridOverallPctCell.textContent = `${overallRate.toFixed(1)}%`;
+        if (gridMaxStreakCell) gridMaxStreakCell.textContent = `${maxBestStreakOverall}d`;
+        if (gridSummaryBar) gridSummaryBar.style.width = `${overallRate.toFixed(1)}%`;
+
+        let weeklyDone = 0;
+        const weeklyTotal = WEEKLY_HABITS_LIST.length * 5;
+        WEEKLY_HABITS_LIST.forEach((w) => {
+          const arr = monthData.weekly[w.id] || [false, false, false, false, false];
+          weeklyDone += arr.filter(Boolean).length;
+        });
+        const weeklyRate = weeklyTotal > 0 ? (weeklyDone / weeklyTotal) * 100 : 0;
+
+        const goalsSummary = renderMonthlyGoals(habitCountsMap, daysInMonth);
+        const monthlyRate = goalsSummary.pct;
+
+        document.getElementById("kpiOverallRate").textContent = `${overallRate.toFixed(1)}%`;
+        document.getElementById("kpiOverallBar").style.width = `${overallRate.toFixed(1)}%`;
+        document.getElementById("kpiCompletedTotal").textContent = `${totalCheckins} / ${totalGridSlots}`;
+        document.getElementById("kpiCompletedSub").textContent = `${totalHabitsCount} habits × ${daysInMonth} days`;
+        document.getElementById("kpiRemaining").textContent = String(remainingSlots);
+        document.getElementById("kpiPerfectDays").textContent = String(perfectDaysCount);
+
+        document.getElementById("kpiWeeklyRate").textContent = `${weeklyRate.toFixed(1)}%`;
+        document.getElementById("kpiWeeklyCount").textContent = `${weeklyDone}/${weeklyTotal}`;
+        document.getElementById("kpiWeeklyBar").style.width = `${weeklyRate.toFixed(1)}%`;
+
+        document.getElementById("kpiMonthlyRate").textContent = `${monthlyRate.toFixed(1)}%`;
+        document.getElementById("kpiMonthlyCount").textContent = `${goalsSummary.completedCount}/${goalsSummary.totalCount}`;
+        document.getElementById("kpiMonthlyBar").style.width = `${monthlyRate.toFixed(1)}%`;
+
+        const weeklyBadge = document.getElementById("weeklyPanelBadge");
+        const weeklyFrac = document.getElementById("weeklyPanelFraction");
+        const weeklyBar = document.getElementById("weeklyPanelBar");
+        if (weeklyBadge) weeklyBadge.textContent = `${weeklyRate.toFixed(1)}%`;
+        if (weeklyFrac) weeklyFrac.textContent = `${weeklyDone} / ${weeklyTotal}`;
+        if (weeklyBar) weeklyBar.style.width = `${weeklyRate.toFixed(1)}%`;
+
+        const monthlyBadge = document.getElementById("monthlyPanelBadge");
+        const monthlyFrac = document.getElementById("monthlyPanelFraction");
+        const monthlyBar = document.getElementById("monthlyPanelBar");
+        if (monthlyBadge) monthlyBadge.textContent = `${monthlyRate.toFixed(1)}%`;
+        if (monthlyFrac) monthlyFrac.textContent = `${goalsSummary.completedCount} / ${goalsSummary.totalCount}`;
+        if (monthlyBar) monthlyBar.style.width = `${monthlyRate.toFixed(1)}%`;
+
+        const avgDaily = daysInMonth > 0 ? dailyPcts.reduce((a, b) => a + b, 0) / daysInMonth : 0;
+        document.getElementById("avgDailyBadge").textContent = `Avg: ${avgDaily.toFixed(1)}%`;
+
+        renderDailyLineChart(dailyPcts, daysInMonth);
+        renderDonutChart(categoryStats);
+        renderCircularGauges(categoryStats);
+        renderTopHabits(allHabitStats);
+        renderDualCurvePanel(dayCheckins, totalGridSlots, daysInMonth, totalHabitsCount);
+      }
+
+      function initEvents() {
+        const monthSelect = document.getElementById("monthSelect");
+        if (monthSelect) {
+          monthSelect.value = String(appState.activeMonth);
+          monthSelect.addEventListener("change", (e) => {
+            appState.activeMonth = parseInt(e.target.value, 10) || 0;
+            saveState();
+            applyLanguageMode();
+            buildHabitGrid();
+            renderWeeklyHabits();
+            renderTodoList();
+            recalculateAll();
+          });
+        }
+
+        const urlInput = document.getElementById("sheetWebAppUrlInput");
+        if (urlInput && sheetWebAppUrl) {
+          urlInput.value = sheetWebAppUrl;
+        }
+
+        const saveUrlBtn = document.getElementById("saveSheetUrlBtn");
+        if (saveUrlBtn) {
+          saveUrlBtn.addEventListener("click", () => syncWithGoogleSheet("pull"));
+        }
+
+        const syncBtn = document.getElementById("syncSheetBtn");
+        if (syncBtn) {
+          syncBtn.addEventListener("click", () => syncWithGoogleSheet("push"));
+        }
+
+        const langBtn = document.getElementById("langToggleBtn");
+        if (langBtn) {
+          langBtn.addEventListener("click", () => {
+            appState.lang = appState.lang === "en" ? "ar" : "en";
+            saveState();
+            applyLanguageMode();
+            renderCategoryFilterBar();
+            buildHabitGrid();
+            recalculateAll();
+          });
+        }
+
+        const resetModal = document.getElementById("resetModal");
+        const closeResetModal = () => {
+          if (!resetModal) return;
+          resetModal.classList.add("hidden");
+          resetModal.classList.remove("flex");
         };
 
-        const span = document.createElement("span");
-        span.textContent = habit.title;
-        if (habit.done) span.className = "done-text";
-
-        left.appendChild(cb);
-        left.appendChild(span);
-
-        const delBtn = document.createElement("button");
-        delBtn.className = "btn-del";
-        delBtn.textContent = "حذف";
-        delBtn.onclick = () => deleteHabit(habit.id);
-
-        row.appendChild(left);
-        row.appendChild(delBtn);
-        listEl.appendChild(row);
-      });
-
-      const total = habits.length;
-      const completed = habits.filter((h) => h.done).length;
-      const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
-
-      document.getElementById("progressText").textContent = `${pct}% (${completed}/${total})`;
-      document.getElementById("progressBar").style.width = `${pct}%`;
-
-      saveLocal();
-    }
-
-    function addHabit(e) {
-      e.preventDefault();
-      const input = document.getElementById("habitInput");
-      const title = input.value.trim();
-      if (!title) return;
-
-      habits.unshift({
-        id: crypto.randomUUID(),
-        title,
-        done: false
-      });
-
-      input.value = "";
-      render();
-    }
-
-    function toggleHabit(id) {
-      habits = habits.map((h) => (h.id === id ? { ...h, done: !h.done } : h));
-      render();
-    }
-
-    function deleteHabit(id) {
-      habits = habits.filter((h) => h.id !== id);
-      render();
-    }
-
-    function resetToday() {
-      habits = habits.map((h) => ({ ...h, done: false }));
-      render();
-    }
-
-    function saveScriptUrl() {
-      const url = document.getElementById("scriptUrl").value.trim();
-      localStorage.setItem(URL_KEY, url);
-      setStatus("تم حفظ رابط Apps Script محلياً.");
-    }
-
-    async function syncToSheet() {
-      const url = localStorage.getItem(URL_KEY) || document.getElementById("scriptUrl").value.trim();
-      if (!url) {
-        setStatus("أدخل رابط Web App الخاص بـ Apps Script أولاً.", true);
-        return;
-      }
-
-      setStatus("جاري إرسال البيانات إلى Google Sheet...");
-      try {
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            date: new Date().toISOString().slice(0, 10),
-            habits
-          })
-        });
-        setStatus("تم إرسال طلب المزامنة بنجاح.");
-      } catch (err) {
-        setStatus("تعذر إرسال البيانات: " + err.message, true);
-      }
-    }
-
-    async function loadFromSheet() {
-      const url = localStorage.getItem(URL_KEY) || document.getElementById("scriptUrl").value.trim();
-      if (!url) {
-        setStatus("أدخل رابط Web App الخاص بـ Apps Script أولاً.", true);
-        return;
-      }
-
-      setStatus("جاري جلب البيانات من Google Sheet...");
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        if (Array.isArray(data.habits)) {
-          habits = data.habits;
-          render();
-          setStatus("تم تحديث العادات من الشيت بنجاح.");
-        } else {
-          setStatus("تم الاتصال، لكن صيغة البيانات الراجعة غير متوقعة.", true);
+        const resetMonthBtn = document.getElementById("resetMonthBtn");
+        if (resetMonthBtn && resetModal) {
+          resetMonthBtn.addEventListener("click", () => {
+            const desc = document.getElementById("resetModalDesc");
+            if (desc) {
+              desc.textContent = `This will clear all habit checkboxes for ${MONTH_NAMES_EN[appState.activeMonth]} 2026. You can undo immediately afterward.`;
+            }
+            resetModal.classList.remove("hidden");
+            resetModal.classList.add("flex");
+          });
         }
-      } catch (err) {
-        setStatus("تعذر الجلب من الشيت: " + err.message, true);
-      }
-    }
 
-    render();
+        const closeResetBtn = document.getElementById("closeResetModalBtn");
+        if (closeResetBtn) closeResetBtn.addEventListener("click", closeResetModal);
+        const cancelResetBtn = document.getElementById("cancelResetBtn");
+        if (cancelResetBtn) cancelResetBtn.addEventListener("click", closeResetModal);
+
+        const checkAllBtn = document.getElementById("checkAllMonthBtn");
+        if (checkAllBtn) {
+          checkAllBtn.addEventListener("click", () => {
+            const monthData = getCurrentMonthData();
+            const daysInMonth = getDaysInMonth2026(appState.activeMonth);
+            lastGridBackup = JSON.parse(JSON.stringify(monthData.grid));
+
+            const targetCategories =
+              appState.selectedCategory === "all"
+                ? appState.categories
+                : appState.categories.filter((c) => c.id === appState.selectedCategory);
+
+            targetCategories.forEach((cat) => {
+              cat.habits.forEach((habit) => {
+                const currentArr = Array.isArray(monthData.grid[habit.id])
+                  ? [...monthData.grid[habit.id]]
+                  : Array(MAX_GRID_DAYS).fill(false);
+
+                for (let d = 0; d < daysInMonth; d++) {
+                  currentArr[d] = true;
+                }
+                monthData.grid[habit.id] = currentArr;
+              });
+            });
+
+            saveState();
+            buildHabitGrid();
+            recalculateAll();
+            showToast(`Checked all boxes for ${MONTH_NAMES_EN[appState.activeMonth]} 2026.`, true);
+          });
+        }
+
+        const confirmResetBtn = document.getElementById("confirmResetBtn");
+        if (confirmResetBtn) {
+          confirmResetBtn.addEventListener("click", () => {
+            const monthData = getCurrentMonthData();
+            lastGridBackup = JSON.parse(JSON.stringify(monthData.grid));
+
+            Object.keys(monthData.grid).forEach((hId) => {
+              monthData.grid[hId] = Array(MAX_GRID_DAYS).fill(false);
+            });
+
+            saveState();
+            buildHabitGrid();
+            recalculateAll();
+            closeResetModal();
+            showToast(`Cleared checkboxes for ${MONTH_NAMES_EN[appState.activeMonth]} 2026.`, true);
+          });
+        }
+
+        const toastUndoBtn = document.getElementById("toastUndoBtn");
+        if (toastUndoBtn) {
+          toastUndoBtn.addEventListener("click", () => {
+            if (!lastGridBackup) return;
+            const monthData = getCurrentMonthData();
+            monthData.grid = JSON.parse(JSON.stringify(lastGridBackup));
+            lastGridBackup = null;
+            saveState();
+            buildHabitGrid();
+            recalculateAll();
+            hideToast();
+            showToast("Restored previous month checkmarks.", false);
+          });
+        }
+
+        const toastCloseBtn = document.getElementById("toastCloseBtn");
+        if (toastCloseBtn) toastCloseBtn.addEventListener("click", hideToast);
+
+        const habitModal = document.getElementById("customHabitModal");
+        const closeHabitModal = () => {
+          if (!habitModal) return;
+          habitModal.classList.add("hidden");
+          habitModal.classList.remove("flex");
+        };
+
+        const openAddHabitBtn = document.getElementById("openAddHabitBtn");
+        if (openAddHabitBtn && habitModal) {
+          openAddHabitBtn.addEventListener("click", () => {
+            habitModal.classList.remove("hidden");
+            habitModal.classList.add("flex");
+            const nameInput = document.getElementById("customHabitName");
+            if (nameInput) nameInput.focus();
+          });
+        }
+
+        const closeHabitBtn = document.getElementById("closeHabitModalBtn");
+        if (closeHabitBtn) closeHabitBtn.addEventListener("click", closeHabitModal);
+        const cancelHabitBtn = document.getElementById("cancelHabitModalBtn");
+        if (cancelHabitBtn) cancelHabitBtn.addEventListener("click", closeHabitModal);
+
+        const customHabitForm = document.getElementById("customHabitForm");
+        if (customHabitForm) {
+          customHabitForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const catId = document.getElementById("customHabitCategory").value;
+            const nameInput = document.getElementById("customHabitName");
+            const habitName = nameInput.value.trim();
+            if (!habitName) return;
+
+            const cat = appState.categories.find((c) => c.id === catId);
+            if (cat) {
+              const newId = `${catId}_custom_${Date.now()}`;
+              cat.habits.push({ id: newId, name: habitName, custom: true });
+              Object.keys(appState.months).forEach((mKey) => {
+                appState.months[mKey].grid[newId] = Array(MAX_GRID_DAYS).fill(false);
+              });
+              getCurrentMonthData().grid[newId] = Array(MAX_GRID_DAYS).fill(false);
+              saveState();
+              nameInput.value = "";
+              closeHabitModal();
+              buildHabitGrid();
+              recalculateAll();
+              showToast(`Added "${habitName}" to ${cat.name}.`, false);
+            }
+          });
+        }
+
+        const exportJsonBtn = document.getElementById("exportJsonBtn");
+        if (exportJsonBtn) {
+          exportJsonBtn.addEventListener("click", () => {
+            try {
+              const dataStr = JSON.stringify(appState, null, 2);
+              const blob = new Blob([dataStr], { type: "application/json" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "monthly-habit-tracker-2026-backup.json";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+              showToast("JSON backup downloaded.", false);
+            } catch (err) {
+              showToast("Could not export JSON backup.", false);
+            }
+          });
+        }
+
+        const importInput = document.getElementById("importJsonInput");
+        const importJsonBtn = document.getElementById("importJsonBtn");
+        if (importJsonBtn && importInput) {
+          importJsonBtn.addEventListener("click", () => {
+            importInput.click();
+          });
+
+          importInput.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              try {
+                const imported = JSON.parse(ev.target.result);
+                if (!imported || typeof imported !== "object" || !imported.months) {
+                  throw new Error("Invalid backup file");
+                }
+                appState = imported;
+                if (!Array.isArray(appState.categories)) {
+                  appState.categories = cloneDefaultCategories();
+                }
+                if (!appState.selectedCategory) appState.selectedCategory = "all";
+                if (!appState.lang) appState.lang = "en";
+                saveState();
+                if (monthSelect) monthSelect.value = String(appState.activeMonth || 0);
+                applyLanguageMode();
+                renderCategoryFilterBar();
+                buildHabitGrid();
+                renderWeeklyHabits();
+                renderTodoList();
+                recalculateAll();
+                showToast("Backup restored successfully!", false);
+              } catch (err) {
+                showToast("Invalid JSON backup file.", false);
+              } finally {
+                importInput.value = "";
+              }
+            };
+            reader.readAsText(file);
+          });
+        }
+
+        const printPdfBtn = document.getElementById("printPdfBtn");
+        if (printPdfBtn) {
+          printPdfBtn.addEventListener("click", () => {
+            window.print();
+          });
+        }
+
+        const addTodoForm = document.getElementById("addTodoForm");
+        if (addTodoForm) {
+          addTodoForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const input = document.getElementById("newTodoInput");
+            const text = input.value.trim();
+            if (!text) return;
+            const m = getCurrentMonthData();
+            m.todos.push({
+              id: `todo_${Date.now()}`,
+              title: text,
+              done: false
+            });
+            input.value = "";
+            saveState();
+            renderTodoList();
+          });
+        }
+
+        const clearCompletedBtn = document.getElementById("clearCompletedTodosBtn");
+        if (clearCompletedBtn) {
+          clearCompletedBtn.addEventListener("click", () => {
+            const m = getCurrentMonthData();
+            m.todos = m.todos.filter((t) => !t.done);
+            saveState();
+            renderTodoList();
+          });
+        }
+
+        const lineCanvas = document.getElementById("dailyLineCanvas");
+        const tooltipEl = document.getElementById("chartTooltip");
+        const handleChartPointer = (clientX, clientY) => {
+          if (!chartPoints.length || !lineCanvas || !tooltipEl) return;
+          const rect = lineCanvas.getBoundingClientRect();
+          const relX = clientX - rect.left;
+          const relY = clientY - rect.top;
+
+          let nearest = chartPoints[0];
+          let bestDist = Math.abs(chartPoints[0].x - relX);
+          for (let i = 1; i < chartPoints.length; i++) {
+            const dist = Math.abs(chartPoints[i].x - relX);
+            if (dist < bestDist) {
+              bestDist = dist;
+              nearest = chartPoints[i];
+            }
+          }
+
+          if (bestDist <= 24 && nearest) {
+            tooltipEl.innerHTML = `<div class="font-bold text-[#ECFDF8]">Day ${nearest.day}</div><div class="text-[#1ED4A4] font-semibold">${nearest.pct.toFixed(1)}%</div>`;
+            const leftPos = Math.min(rect.width - 90, Math.max(8, nearest.x - 32));
+            const topPos = Math.max(8, Math.min(rect.height - 46, relY - 38));
+            tooltipEl.style.left = `${leftPos}px`;
+            tooltipEl.style.top = `${topPos}px`;
+            tooltipEl.classList.remove("hidden");
+          }
+        };
+
+        if (lineCanvas) {
+          lineCanvas.addEventListener("mousemove", (e) => handleChartPointer(e.clientX, e.clientY));
+          lineCanvas.addEventListener("mouseleave", () => {
+            if (tooltipEl) tooltipEl.classList.add("hidden");
+          });
+        }
+
+        const dualCanvas = document.getElementById("dualCurveCanvas");
+        const dualTooltip = document.getElementById("dualCurveTooltip");
+        const dualReadout = document.getElementById("dualHoverReadout");
+
+        const handleDualPointer = (clientX) => {
+          if (!dualCurvePoints.length || !dualCanvas || !dualTooltip) return;
+          const rect = dualCanvas.getBoundingClientRect();
+          const relX = clientX - rect.left;
+
+          let nearest = dualCurvePoints[0];
+          let bestDist = Math.abs(dualCurvePoints[0].x - relX);
+          for (let i = 1; i < dualCurvePoints.length; i++) {
+            const dist = Math.abs(dualCurvePoints[i].x - relX);
+            if (dist < bestDist) {
+              bestDist = dist;
+              nearest = dualCurvePoints[i];
+            }
+          }
+
+          if (bestDist <= 28 && nearest) {
+            if (dualReadout) {
+              dualReadout.textContent = `Day ${nearest.day}: ${nearest.cumulativePct.toFixed(1)}% • ${nearest.streak}d streak`;
+            }
+            dualTooltip.innerHTML = `
+              <div class="font-bold text-[#ECFDF8]">Day ${nearest.day} (${MONTH_NAMES_EN[appState.activeMonth].slice(0, 3)} 2026)</div>
+              <div class="text-[#1ED4A4] font-semibold">Cumulative: ${nearest.cumulativePct.toFixed(1)}%</div>
+              <div class="text-[#9DF2E6] font-semibold">Streak: ${nearest.streak} day(s)</div>
+            `;
+            const leftPos = Math.min(rect.width - 155, Math.max(10, nearest.x - 65));
+            const topPos = Math.max(10, Math.min(rect.height - 76, Math.min(nearest.yCum, nearest.yStreak) - 24));
+            dualTooltip.style.left = `${leftPos}px`;
+            dualTooltip.style.top = `${topPos}px`;
+            dualTooltip.classList.remove("hidden");
+          }
+        };
+
+        if (dualCanvas) {
+          dualCanvas.addEventListener("mousemove", (e) => handleDualPointer(e.clientX));
+          dualCanvas.addEventListener("touchmove", (e) => {
+            if (e.touches && e.touches[0]) {
+              handleDualPointer(e.touches[0].clientX);
+            }
+          }, { passive: true });
+          dualCanvas.addEventListener("mouseleave", () => {
+            if (dualTooltip) dualTooltip.classList.add("hidden");
+          });
+        }
+
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            recalculateAll();
+          }, 120);
+        });
+      }
+
+      window.addEventListener("load", () => {
+        ensureMonthExists(appState.activeMonth);
+        applyLanguageMode();
+        renderCategoryFilterBar();
+        buildHabitGrid();
+        renderWeeklyHabits();
+        renderTodoList();
+        initEvents();
+        recalculateAll();
+      });
+    })();
   </script>
 </body>
 </html>
